@@ -1,0 +1,60 @@
+{
+  "description": "Philadelphia single family parcels converted to 2-6 homes, by zoning district. Rates are conversions per 1,000 single family parcels a year; the parcel count includes parcels that converted in the window.",
+  "method": "model/parcels_data.py: phl_conversion_rates",
+  "windows": {
+    "recent": {
+      "years": [
+        2019,
+        2025
+      ],
+      "legal_RM1": {
+        "single_family_parcels": 54907,
+        "conversions": 1038,
+        "net_added_homes": 1412,
+        "per_1k_per_year": 2.7007
+      },
+      "control_RSA5": {
+        "single_family_parcels": 273726,
+        "conversions": 524,
+        "net_added_homes": 722,
+        "per_1k_per_year": 0.2735
+      },
+      "effect_per_1k_per_year": 2.4272
+    },
+    "earlier": {
+      "years": [
+        2010,
+        2018
+      ],
+      "legal_RM1": {
+        "single_family_parcels": 54638,
+        "conversions": 769,
+        "net_added_homes": 1195,
+        "per_1k_per_year": 1.5638
+      },
+      "control_RSA5": {
+        "single_family_parcels": 273917,
+        "conversions": 715,
+        "net_added_homes": 979,
+        "per_1k_per_year": 0.29
+      },
+      "effect_per_1k_per_year": 1.2738
+    }
+  },
+  "net_homes_per_conversion": 1.3603,
+  "single_family_only": {
+    "parcels": 365877,
+    "of_single_family_parcels": 430190,
+    "share": 0.8505
+  },
+  "raw_files": {
+    "parcels_phl_opa/opa_properties.csv": {
+      "sha256": "e6b9a749972450db5a959838f3e864bafa8ed7498ed8161c99bdc00becb80fa0",
+      "accessed": "2026-10-28T21:05:56+00:00"
+    },
+    "parcels_phl_permits/permits.csv": {
+      "sha256": "c14d2ccd4ae58b197b43f091ebaa7748478da66b46e84549c50981a4fb540bd7",
+      "accessed": "2026-10-28T21:05:43+00:00"
+    }
+  }
+}

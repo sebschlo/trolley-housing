@@ -1,0 +1,588 @@
+# Every value the scenario model uses, with its range and source.
+#
+# scenario_model.py reads its defaults and evidence ranges ONLY from here;
+# docs/ASSUMPTIONS.md is generated from it (scripts/build_assumptions_doc.py)
+# and the dashboard data carries it in meta.assumptions.ledger.
+# tests/test_assumptions.py checks that every entry is sourced and used, and
+# that values derived from data match the file they come from.
+#
+# Fields:
+#   label       plain-language name
+#   value       central value
+#   low, high   optional evidence range. Only entries with `range_for` move a
+#               scenario's low and high; together they define that scenario's range.
+#   range_for   optional: the scenario whose low/high this entry drives
+#   unit        years | year | share | per_1k_per_year | homes | usd | elasticity |
+#               ratio | fips
+#   kind        spec (fixed by the challenge) | evidence (from data or literature) |
+#               judgment (team choice, stated as such)
+#   scenarios   which results read it: baseline, adu, missing_middle, fees
+#   source      citation;  source_url optional link
+#   derived_from  optional "<file>#<dotted.key>": a value computed by one of our
+#               scripts; `value` must equal it rounded to `digits`
+#   note        why this value
+#   adapt       how to set this value for another state or jurisdiction
+
+schema_version = 1
+
+# --- Baseline -----------------------------------------------------------------
+
+[param.baseline_first_year]
+label = "First year of the permit baseline"
+value = 2022
+unit = "year"
+kind = "judgment"
+scenarios = ["baseline"]
+source = "Census Building Permits Survey, county annual files"
+source_url = "https://www.census.gov/construction/bps/"
+note = "Starts after Philadelphia's 2021 permit rush ahead of the tax abatement change (25,257 permits), which would inflate any average that includes it."
+adapt = "Pick the first recent year without a one-off permit spike in the new state's own permit history."
+
+[param.baseline_last_year]
+label = "Last year of the permit baseline"
+value = 2025
+unit = "year"
+kind = "judgment"
+scenarios = ["baseline"]
+source = "Census Building Permits Survey, county annual files"
+source_url = "https://www.census.gov/construction/bps/"
+note = "Latest complete year."
+adapt = "Latest complete year of Census Building Permits Survey data."
+
+[param.horizon_years]
+label = "Projection horizon"
+value = 5
+unit = "years"
+kind = "spec"
+scenarios = ["baseline", "adu", "missing_middle", "fees"]
+source = "Challenge handbook, shared modeling assumptions"
+source_url = "https://housingchallenge.turnout.rocks/handbook.html"
+note = "Fixed by the challenge so submissions are comparable."
+adapt = "Keep (challenge rule); for other uses set the policy window."
+
+[param.baseline_low_ratio]
+label = "Baseline low: past 5-year totals as a share of this method's forecast (10th percentile)"
+value = 0.52
+unit = "ratio"
+kind = "evidence"
+scenarios = ["baseline"]
+source = "Back-test of the trailing 4-year mean against Census permits, statewide, every origin year 2003-2020"
+source_url = "https://www.census.gov/construction/bps/"
+derived_from = "calibration/baseline_backtest.json#backtest.statewide.low_ratio"
+digits = 2
+note = "Includes origins just before the 2008 crash, when the method overshot by half. Counties use the band for their county type from the same file."
+adapt = "Rerun scripts/calibrate_baseline.py on the new state's county permit history."
+
+[param.baseline_high_ratio]
+label = "Baseline high: past 5-year totals as a share of this method's forecast (90th percentile)"
+value = 1.29
+unit = "ratio"
+kind = "evidence"
+scenarios = ["baseline"]
+source = "Back-test of the trailing 4-year mean against Census permits, statewide, every origin year 2003-2020"
+source_url = "https://www.census.gov/construction/bps/"
+derived_from = "calibration/baseline_backtest.json#backtest.statewide.high_ratio"
+digits = 2
+note = "The recovery years after 2010 are when the method undershot most."
+adapt = "Rerun scripts/calibrate_baseline.py on the new state's county permit history."
+
+[param.net_homes_per_permit]
+label = "Net added homes per permitted unit"
+value = 0.82
+unit = "ratio"
+kind = "evidence"
+scenarios = ["baseline", "adu", "missing_middle", "fees"]
+source = "Census decennial housing unit counts 2000, 2010 and 2020 against permits in each decade, statewide"
+source_url = "https://www.census.gov/data/datasets/time-series/demo/popest/intercensal-2000-2010-housing-units.html"
+derived_from = "calibration/baseline_backtest.json#net_homes_per_permit.mean_ratio"
+digits = 2
+note = "0.83 in the 2000s and 0.81 in the 2010s: demolitions, permits never built and other losses. Used only to report net homes alongside permits; county ratios are too noisy to use."
+adapt = "Recompute from the state's decennial housing unit counts against its permits; 0.8 is typical where demolitions are modest."
+
+# --- ADUs ---------------------------------------------------------------------
+
+[param.adu_uptake_per_year]
+label = "Share of eligible homes adding an ADU each year"
+value = 0.0008
+low = 0.0002
+high = 0.0020
+range_for = "adu"
+unit = "share"
+kind = "evidence"
+scenarios = ["adu"]
+source = "ADU permits per detached home in places with similar laws: Massachusetts 2025 (0.08%), Maine 2025 (at least 0.10%), Montgomery County MD (0.02%)"
+source_url = "https://www.mass.gov/info-details/accessory-dwelling-units"
+note = "Northeast and Mid-Atlantic first-years rates. Low is Montgomery County MD, where parking and setback rules stayed; high sits between Austin and the first-year rate for Bay Area and Southern California parcels. West Coast city rates (0.4% to 1.2%) are excluded because their rents can pay for a build."
+adapt = "Choose comparison places with similar climate, rents and ADU rules (parking, owner occupancy, size); use West Coast rates only where rents can pay for a $150,000+ build."
+
+[param.adu_market_factor_floor]
+label = "Lowest county ADU rate, as a share of the statewide rate"
+value = 0.25
+unit = "ratio"
+kind = "judgment"
+scenarios = ["adu"]
+source = "Team assumption, set at the low evidence rate (Montgomery County MD, 0.02%) divided by the central rate (0.08%); Maine's mostly rural 2025 rate of at least 0.10% argues against a lower floor"
+source_url = "https://montgomeryplanningboard.org/wp-content/uploads/2026/05/SR-ZTA-26-06-ADUs.pdf"
+note = "A county's ADU rate is the statewide rate times floor + (1 - floor) x (its share of ADU sites that pay, from the feasibility pro forma, divided by the statewide average weighted by eligible homes). The weighting keeps the statewide total at the evidence rate."
+adapt = "Lowest comparison-place rate divided by the central rate."
+
+[param.adu_lot_room_intercept]
+label = "Share of single family lots with room for an ADU where no homes are attached (fitted)"
+value = 1.113
+unit = "share"
+kind = "evidence"
+scenarios = ["adu"]
+source = "Lots with at least 1,200 sq ft open (lot area minus building cover) in six measured counties: Bucks, Chester, Delaware and Montgomery from county parcels and Microsoft building footprints; Philadelphia and Allegheny from assessment lot and living area; fitted against the attached share of single family homes (ACS B25024)"
+source_url = "https://github.com/microsoft/GlobalMLBuildingFootprints"
+derived_from = "calibration/adu_lot_coverage.json#fit.intercept"
+digits = 3
+note = "Measured counties use their own share; the other 61 use intercept + slope x their attached share. Replaces the earlier assumption of all detached homes plus 10% of attached homes."
+adapt = "Run scripts/calibrate_adu_lots.py on the new state's county parcels and Microsoft footprints (they cover every state) for a few counties of each type, and refit."
+
+[param.adu_lot_room_slope]
+label = "Change in that share per unit of attached share (fitted)"
+value = -0.95
+unit = "ratio"
+kind = "evidence"
+scenarios = ["adu"]
+source = "Same fit as adu_lot_room_intercept"
+derived_from = "calibration/adu_lot_coverage.json#fit.slope"
+digits = 3
+note = "Negative: rowhouse counties have little open land behind their homes."
+adapt = "Refit with adu_lot_room_intercept."
+
+[param.adu_ramp_years]
+label = "ADU ramp-up years"
+value = 2
+unit = "years"
+kind = "judgment"
+scenarios = ["adu"]
+source = "Team assumption; in the Bay Area and Southern California the share of single family parcels getting an ADU rose from 0.21% in year one to 0.30% in year four (Marantz, Elmendorf and Kim, NYU Furman Center 2022)"
+source_url = "https://furmancenter.org/files/Evaluating_California’s_Accessory_Dwelling_Unit_Reforms_508.pdf"
+note = "Homeowners, lenders and designers take time to respond to a new law."
+adapt = "Keep unless the state has pre-approved plans or loans ready on day one."
+
+[param.adu_ramp_share]
+label = "ADU effect during ramp-up"
+value = 0.5
+unit = "share"
+kind = "judgment"
+scenarios = ["adu"]
+source = "Team assumption"
+note = "The first two years count at half the full rate."
+adapt = "Keep unless the state has pre-approved plans or loans ready on day one."
+
+# --- Missing middle -----------------------------------------------------------
+
+[param.missing_middle_effect_per_1k_per_year]
+label = "Attached homes: extra conversions to 2-6 homes per 1,000 a year when legal"
+value = 2.4
+low = 1.3
+high = 2.4
+range_for = "missing_middle"
+unit = "per_1k_per_year"
+kind = "evidence"
+scenarios = ["missing_middle"]
+source = "Philadelphia L&I permits and OPA assessments: RM-1 (2+ homes legal) minus RSA-5 (single family only) conversion rates"
+source_url = "https://opendataphilly.org/datasets/licenses-and-inspections-building-permits/"
+derived_from = "calibration/philadelphia_missing_middle.json#windows.recent.effect_per_1k_per_year"
+digits = 1
+low_derived_from = "calibration/philadelphia_missing_middle.json#windows.earlier.effect_per_1k_per_year"
+note = "2019-2025: 2.70 minus 0.27. Low is the same difference in 2010-2018 (1.56 minus 0.29). Applied to attached single family homes (rowhouses and twins), which match the Philadelphia evidence; detached homes use missing_middle_detached_sites_per_1k_per_year."
+adapt = "Compare conversion rates in adjacent districts that do and do not allow 2+ homes in any city with parcel-level permits and zoning (scripts/calibrate_missing_middle.py shows the method); otherwise keep Philadelphia's rate for rowhouse stock."
+
+[param.missing_middle_detached_sites_per_1k_per_year]
+label = "Detached homes: lots that add 2-6 homes per 1,000 a year when legal"
+value = 0.27
+low = 0.09
+high = 0.46
+range_for = "missing_middle"
+unit = "per_1k_per_year"
+kind = "evidence"
+scenarios = ["missing_middle"]
+source = "Cities that legalized 2-4+ homes on single family lots: Portland, Residential Infill Project first year (81 lots); Minneapolis, 2040 Plan 2020-2025 (47 new buildings on formerly single family parcels); per ACS single family homes"
+source_url = "https://www.portland.gov/bps/planning/rip/news/2023/7/5/new-study-shows-promising-housing-production-results-residential"
+derived_from = "calibration/missing_middle_benchmarks.json#detached.mean_sites_per_1k_per_year"
+digits = 2
+low_derived_from = "calibration/missing_middle_benchmarks.json#detached.min_sites_per_1k_per_year"
+high_derived_from = "calibration/missing_middle_benchmarks.json#detached.max_sites_per_1k_per_year"
+note = "Central is the mean of the two cities; low is Minneapolis (0.09), high Portland (0.46). Both are strong markets, so the county market factor still scales the rate. The Philadelphia conversion rate is about nine times higher because subdividing a rowhouse needs no land and little construction."
+adapt = "Keep the Portland/Minneapolis rates, or add post-reform counts from cities closer to the new state (scripts/benchmark_missing_middle.py)."
+
+[param.missing_middle_detached_net_units_per_site]
+label = "Detached homes: net homes added per lot"
+value = 2.2
+unit = "homes"
+kind = "evidence"
+scenarios = ["missing_middle"]
+source = "Portland (3.35 homes per lot) and Minneapolis (2.99 per building), less the existing home"
+source_url = "https://www.minneapolisfed.org/article/2026/minneapolis-2040-plan-indicators-point-to-stable-rents-stalled-development"
+derived_from = "calibration/missing_middle_benchmarks.json#detached.mean_net_units_per_site"
+digits = 1
+note = "Subtracts one home per lot, as if every project replaced a house; some are on vacant lots, so this is cautious."
+adapt = "Keep unless local reforms cap lots at fewer homes (use cap minus one)."
+
+[param.missing_middle_net_units_per_conversion]
+label = "Attached homes: net homes added per conversion"
+value = 1.4
+unit = "homes"
+kind = "evidence"
+scenarios = ["missing_middle"]
+source = "Philadelphia RM-1 conversions 2019-2025: target units minus the existing home"
+source_url = "https://opendataphilly.org/datasets/licenses-and-inspections-building-permits/"
+derived_from = "calibration/philadelphia_missing_middle.json#net_homes_per_conversion"
+digits = 1
+note = "1,412 net homes from 1,038 conversions."
+adapt = "Recompute from local conversion permits (proposed minus existing units), or keep."
+
+[param.missing_middle_market_factor_cap]
+label = "Cap on a county's market factor (1 = Philadelphia's rate)"
+value = 1.0
+low = 1.0
+high = 2.0
+range_for = "missing_middle"
+unit = "ratio"
+kind = "judgment"
+scenarios = ["missing_middle"]
+source = "Team assumption"
+note = "No county converts faster than the observed evidence in the central case; high lets strong markets reach twice Philadelphia's rate."
+adapt = "Keep at 1 so no county exceeds the observed calibration rate."
+
+[param.missing_middle_calibration_fips]
+label = "Calibration county"
+value = "42101"
+unit = "fips"
+kind = "evidence"
+scenarios = ["missing_middle"]
+source = "Philadelphia County, the only PA county with open parcel-level zoning, permit and assessment records"
+note = "Other counties' market factors are relative to this county's share of duplex sites that pay."
+adapt = "The county whose parcel data gave the conversion rate."
+
+[param.missing_middle_eligible_share]
+label = "Share of single family homes on lots where the reform applies"
+value = 1.0
+low = 0.85
+high = 1.0
+range_for = "missing_middle"
+unit = "share"
+kind = "evidence"
+scenarios = ["missing_middle"]
+source = "Philadelphia OPA assessments and zoning: share of single family parcels in districts that allow only one home"
+source_url = "https://opendataphilly.org/datasets/philadelphia-properties-and-current-assessments/"
+low_derived_from = "calibration/philadelphia_missing_middle.json#single_family_only.share"
+digits = 2
+note = "Philadelphia uses its measured 0.85 in every case, since 15% of its single family lots already allow 2 or more homes. Elsewhere the central case assumes every single family home is on a single family only lot, an upper bound; low applies Philadelphia's share statewide, on the reasoning that suburban and rural zoning is at least as restrictive as the state's largest city. No statewide zoning atlas covers Pennsylvania yet."
+adapt = "Share of single family lots in single-family-only zones, from a zoning atlas (National Zoning Atlas covers several states) or a sample of municipal codes; check against ACS units-in-structure totals."
+
+[param.missing_middle_ramp_years]
+label = "Missing middle ramp-up years"
+value = 2
+unit = "years"
+kind = "judgment"
+scenarios = ["missing_middle"]
+source = "Team assumption"
+note = "Builders and lenders need time to adopt a new building type."
+adapt = "Keep."
+
+[param.missing_middle_ramp_share]
+label = "Missing middle effect during ramp-up"
+value = 0.5
+unit = "share"
+kind = "judgment"
+scenarios = ["missing_middle"]
+source = "Team assumption"
+note = "The first two years count at half the full rate."
+adapt = "Keep."
+
+# --- Fees ---------------------------------------------------------------------
+
+[param.development_fee_per_unit]
+label = "Development fees per new home"
+value = 50_000
+unit = "usd"
+kind = "spec"
+scenarios = ["fees"]
+source = "Challenge handbook, shared modeling assumptions"
+source_url = "https://housingchallenge.turnout.rocks/handbook.html"
+note = "The challenge benchmark, reported as the spec case and used in the feasibility calculation. The fee scenario on the dashboard cuts pa_fee_per_unit, the itemized Pennsylvania fee."
+adapt = "Use the state's own fee case: sum published permit, plan review, impact and water/sewer connection fees for a typical new home in a high-fee and a typical municipality."
+
+[param.pa_fee_per_unit]
+label = "Pennsylvania fees per new home (the fee the scenario cuts)"
+value = 7100
+low = 4900
+high = 14300
+range_for = "fees"
+unit = "usd"
+kind = "evidence"
+scenarios = ["fees"]
+source = "Itemized published fees for an 1,800 sq ft home: Philadelphia L&I, zoning and water department schedules and its 1% Development Impact Tax (low); the same permits plus the median Berks County sewer tapping fee in 2024 dollars (central); plus the 90th percentile tapping fee and one peak-hour trip at Greene Township's Act 209 rate (high)"
+source_url = "https://www.phila.gov/media/20260729134349/PG_012_INF_Summary-of-construction-permit-fees-Eff-1.1.2025-Rev-7.2026.pdf"
+derived_from = "calibration/pa_fees.json#cases.central.total_rounded"
+low_derived_from = "calibration/pa_fees.json#cases.low.total_rounded"
+high_derived_from = "calibration/pa_fees.json#cases.high.total_rounded"
+digits = 0
+note = "Philadelphia charges no tapping or impact fees, so it is the low case, not the high. Water tapping fees are left out for lack of a survey. The $50,000 challenge benchmark is reported alongside as the spec case."
+adapt = "Run scripts/pa_fee_case.py with the new state's published permit, plan review, impact and water and sewer tapping fees for a typical new home in a low-fee city, a typical municipality and a high-fee one."
+
+[param.development_fee_reduction]
+label = "Fee reduction"
+value = 0.5
+unit = "share"
+kind = "spec"
+scenarios = ["fees"]
+source = "Challenge handbook, benchmark scenario 5"
+source_url = "https://housingchallenge.turnout.rocks/handbook.html"
+note = "A 50% cut across all major fee categories."
+adapt = "Set to the policy being tested."
+
+[param.fee_supply_elasticity]
+label = "Housing supply response to development cost (% more homes per % lower cost)"
+value = 0.5
+low = 0.3
+high = 1.1
+range_for = "fees"
+unit = "elasticity"
+kind = "evidence"
+scenarios = ["fees"]
+source = "Baum-Snow and Han (2024) metro-area dwelling-unit elasticity 2000-2010; low is the same weighted by metro size; high is the estimate by Saiz's method, weighted by metro size (1.3 unweighted); all via Baum-Snow and Duranton (2025)"
+source_url = "https://www.nber.org/papers/w33694"
+note = "National estimates over a decade."
+adapt = "Keep the national range, or use a state or metro estimate if published."
+
+[param.fee_pass_through]
+label = "Share of the fee cut that lowers building cost"
+value = 1.0
+unit = "share"
+kind = "evidence"
+scenarios = ["fees"]
+source = "Ihlanfeldt and Shaughnessy (2004); Evans-Cowley et al. (2005); via Bryant et al. (2012)"
+source_url = "https://eprints.qut.edu.au/55929/"
+note = "Fees show up in new home prices, not vacant land values, so builders keep the full saving."
+adapt = "Keep."
+
+# --- Feasibility calculation ----------------------------------------------------
+# The county pro forma (feasibility_data.py) that drives the missing middle market
+# factor, each county's cost per new home in the fee scenario, and the ADU market
+# factor. low and high are plausible ranges for the combined uncertainty run; they do
+# not move any scenario's own low and high. The fee level and cut are read from
+# development_fee_per_unit and development_fee_reduction above.
+
+[feasibility.hard_cost_psf]
+label = "Construction cost per square foot, statewide"
+value = 140.0
+low = 130.0
+high = 200.0
+unit = "usd_per_sqft"
+kind = "evidence"
+source = "Census Building Permits Survey valuation per new single family home (about $122/sq ft) and Census Survey of Construction Northeast contract price ($179/sq ft, 2025)"
+source_url = "https://www.census.gov/construction/chars/"
+note = "Set between the two; permit valuations understate full cost. Scaled by each county's permit valuation index."
+adapt = "Census Survey of Construction contract price for the state's census region, and its permit valuations."
+
+[feasibility.use_county_index]
+label = "Scale construction cost by county permit valuations"
+value = true
+unit = "bool"
+kind = "judgment"
+source = "Census Building Permits Survey, value per permitted single family home by county"
+source_url = "https://www.census.gov/construction/bps/"
+note = "Lets build cost vary with local permit valuations."
+adapt = "Keep."
+
+[feasibility.index_shrink_units]
+label = "Shrinkage of the county cost index toward the state (pseudo-count of permits)"
+value = 100
+unit = "homes"
+kind = "judgment"
+source = "Team assumption"
+note = "Counties with few permits get an index close to 1, since a handful of permits says little about local cost."
+adapt = "Keep."
+
+[feasibility.ibc_premium]
+label = "Cost premium for 3+ unit buildings under the commercial building code"
+value = 0.10
+low = 0.05
+high = 0.20
+unit = "share"
+kind = "evidence"
+source = "Terner Center, Making Missing Middle Pencil (2024): about 10% for 3+ units"
+source_url = "https://ternercenter.berkeley.edu/research-and-policy/making-missing-middle-pencil-the-math-behind-small-scale-housing-development-2024/"
+note = "Sprinklers and fire separation under IBC R-2."
+adapt = "Keep unless the state's building code treats 3-6 unit buildings differently (some states allow them under the residential code)."
+
+[feasibility.adu_premium]
+label = "Cost premium per square foot for a small ADU"
+value = 0.25
+unit = "share"
+kind = "evidence"
+source = "Terner Center ADU owner survey (2021): median cost about $250/sq ft, well above single family construction"
+source_url = "https://ternercenter.berkeley.edu/blog/cci-adu-survey"
+note = "Small units carry fixed costs (utilities, foundation, permits) over less floor area."
+adapt = "Keep."
+
+[feasibility.soft_share]
+label = "Soft costs as a share of construction cost"
+value = 0.20
+low = 0.15
+high = 0.25
+unit = "share"
+kind = "judgment"
+source = "Team assumption within the common 15-25% industry range"
+note = "Design, permits, financing and insurance."
+adapt = "Keep."
+
+[feasibility.adu_fee_share]
+label = "Share of the per-home fee charged on an ADU"
+value = 1.0
+unit = "share"
+kind = "spec"
+source = "Challenge handbook: fees apply per new home"
+source_url = "https://housingchallenge.turnout.rocks/handbook.html"
+note = "An ADU pays the full per-home fee."
+adapt = "Set to the share of the per-home fee local rules charge on an ADU."
+
+[feasibility.site]
+label = "Site assumption"
+value = "vacant"
+unit = "text"
+kind = "judgment"
+source = "Team assumption"
+note = "A finished vacant lot priced at land_share of the county median home value; the alternative, teardown, buys an existing home."
+adapt = "Keep."
+
+[feasibility.land_share]
+label = "Finished lot as a share of the county median home value"
+value = 0.20
+low = 0.10
+high = 0.30
+unit = "share"
+kind = "evidence"
+source = "NAHB Cost of Constructing a Home 2024: finished lot 13.7% of a new home's price"
+source_url = "https://eyeonhousing.org/2025/01/cost-of-constructing-a-home-in-2024/"
+note = "Applied to the median existing home value, which is lower than a new home's price."
+adapt = "Keep, or use local lot sales."
+
+[feasibility.demo_cost]
+label = "Demolition cost (teardown sites only)"
+value = 25000.0
+unit = "usd"
+kind = "judgment"
+source = "Team assumption"
+note = "Not used with the default vacant site."
+adapt = "Keep."
+
+[feasibility.ref_home_sqft]
+label = "Size of the home the county median value refers to"
+value = 1800
+unit = "sqft"
+kind = "judgment"
+source = "Team assumption"
+note = "Converts the ACS median home value into a value per square foot; the sale premium is measured in these units."
+adapt = "Median home size in the state (American Housing Survey)."
+
+[feasibility.sale_premium]
+label = "New-home price per square foot relative to the county median"
+value = 1.6
+low = 1.5
+high = 1.8
+unit = "ratio"
+kind = "evidence"
+source = "Philadelphia and Allegheny assessments: homes built since 2018 against older homes in the same tract or municipality"
+source_url = "https://opendataphilly.org/datasets/philadelphia-properties-and-current-assessments/"
+derived_from = "calibration/feasibility_check.json#premium.implied_sale_premium_mean"
+digits = 1
+note = "Philadelphia implies 1.70 and Allegheny 1.56."
+adapt = "Recompute from assessor data comparing new and older homes in the same area (scripts/check_feasibility.py)."
+
+[feasibility.rent_premium]
+label = "New-home rent relative to the county median gross rent"
+value = 1.25
+low = 1.10
+high = 1.40
+unit = "ratio"
+kind = "judgment"
+source = "Team assumption"
+note = "New units rent above the median of the existing stock."
+adapt = "Keep, or compare new-unit asking rents with ACS median gross rent."
+
+[feasibility.ref_rent_sqft]
+label = "Size of the rental the median gross rent refers to"
+value = 950
+unit = "sqft"
+kind = "judgment"
+source = "Team assumption"
+note = "Scales rent to each prototype's size."
+adapt = "Keep."
+
+[feasibility.rent_size_elasticity]
+label = "How rent grows with unit size (rent ~ size^x)"
+value = 0.5
+unit = "elasticity"
+kind = "judgment"
+source = "Team assumption"
+note = "A unit twice as large rents for about 1.4 times as much."
+adapt = "Keep."
+
+[feasibility.opex_share]
+label = "Vacancy, operating costs and taxes as a share of gross rent"
+value = 0.35
+low = 0.30
+high = 0.40
+unit = "share"
+kind = "judgment"
+source = "Team assumption within the common 30-40% range for small rentals"
+note = "Converts rent to net operating income."
+adapt = "Keep."
+
+[feasibility.cap_rate]
+label = "Capitalization rate for rental buildings"
+value = 0.065
+low = 0.055
+high = 0.075
+unit = "share"
+kind = "judgment"
+source = "Team assumption"
+note = "Turns net operating income into a building value."
+adapt = "Local small multifamily cap rate."
+
+[feasibility.profit]
+label = "Required builder profit on total cost"
+value = 0.12
+low = 0.10
+high = 0.20
+unit = "share"
+kind = "evidence"
+source = "NAHB Cost of Constructing a Home 2024: builder profit 11.0% of price, about 12% of cost"
+source_url = "https://eyeonhousing.org/2025/01/cost-of-constructing-a-home-in-2024/"
+note = "High covers the 15% return Terner Center uses for missing middle projects."
+adapt = "Keep."
+
+[feasibility.marginal_band]
+label = "Margin shortfall still counted as marginal"
+value = 0.05
+unit = "share"
+kind = "judgment"
+source = "Team assumption"
+note = "Labels only; does not enter any scenario number."
+adapt = "Keep."
+
+[feasibility.value_sigma]
+label = "Spread of site values within a county (log standard deviation)"
+value = 0.35
+low = 0.25
+high = 0.45
+unit = "ratio"
+kind = "judgment"
+source = "Team assumption"
+note = "Sets the share of sites that pay around the county median site; the share of sites is sensitive to it, so it is in the uncertainty run."
+adapt = "Keep, or fit to the spread of assessed values within counties."
+
+[feasibility.exit]
+label = "How each building type is valued"
+value = "typical"
+unit = "text"
+kind = "judgment"
+source = "Team assumption"
+note = "Single family and duplexes are valued for sale, larger buildings and ADUs as rentals."
+adapt = "Keep."

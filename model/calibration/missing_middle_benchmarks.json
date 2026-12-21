@@ -1,0 +1,54 @@
+{
+  "description": "Middle housing sites per 1,000 single family homes a year in cities that legalized 2-4 homes per lot, against the model's rate. The model rate is conversions of existing Philadelphia rowhouses; the reference cities count mostly new buildings on detached-house lots.",
+  "model": {
+    "effect_per_1k_per_year": 2.4,
+    "net_homes_per_site": 1.4,
+    "net_homes_per_1k_per_year": 3.36,
+    "philadelphia_effect_unrounded": 2.4272,
+    "applies_at": "market factor 1 (Philadelphia or stronger markets, capped)"
+  },
+  "places": [
+    {
+      "place": "Minneapolis, MN",
+      "acs_geo_id": "1600000US2743000",
+      "reform": "Minneapolis 2040 Plan: 2-3 homes allowed on every residential lot (2020)",
+      "period": "2020-2025",
+      "years": 6.0,
+      "sites": 47,
+      "site_kind": "new 2-4 unit buildings on parcels previously limited to single family",
+      "units_per_site": 2.99,
+      "units_basis": "317 units in all 106 new 2-4 unit buildings, citywide",
+      "includes_conversions": "not stated; counts new buildings",
+      "source": "Federal Reserve Bank of Minneapolis, Minneapolis 2040 Plan indicators (October 2026)",
+      "source_url": "https://www.minneapolisfed.org/article/2026/minneapolis-2040-plan-indicators-point-to-stable-rents-stalled-development",
+      "single_family_homes": 91551,
+      "sites_per_1k_per_year": 0.0856,
+      "gross_units_per_1k_per_year": 0.2558
+    },
+    {
+      "place": "Portland, OR",
+      "acs_geo_id": "1600000US4159000",
+      "reform": "Residential Infill Project: up to 4 homes (6 if affordable) on single-dwelling lots (August 2021)",
+      "period": "August 2021 - July 2022",
+      "years": 1.0,
+      "sites": 81,
+      "site_kind": "lots with permitted middle housing in the R2.5, R5 and R7 zones",
+      "units_per_site": 3.35,
+      "units_basis": "271 middle housing units on the 81 lots",
+      "includes_conversions": "not stated",
+      "source": "City of Portland, Residential Infill Project year-one results (July 2023)",
+      "source_url": "https://www.portland.gov/bps/planning/rip/news/2023/7/5/new-study-shows-promising-housing-production-results-residential",
+      "single_family_homes": 176660,
+      "sites_per_1k_per_year": 0.4585,
+      "gross_units_per_1k_per_year": 1.536
+    }
+  ],
+  "detached": {
+    "mean_sites_per_1k_per_year": 0.2721,
+    "min_sites_per_1k_per_year": 0.0856,
+    "max_sites_per_1k_per_year": 0.4585,
+    "mean_units_per_site": 3.17,
+    "mean_net_units_per_site": 2.17
+  },
+  "denominator": "ACS 2020-2024 5-year B25024: 1-unit detached plus 1-unit attached"
+}

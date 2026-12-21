@@ -1,0 +1,260 @@
+{
+  "description": "Back-test of the baseline permit method and the statewide ratio of net added homes to permitted units. Ratios are actual / forecast.",
+  "backtest": {
+    "method": "trailing 4-year mean of units permitted, times 5",
+    "origins": [
+      2003,
+      2020
+    ],
+    "quantiles": [
+      0.1,
+      0.9
+    ],
+    "statewide": {
+      "low_ratio": 0.5162,
+      "high_ratio": 1.2933,
+      "median_abs_pct_error": 0.2818,
+      "n": 18,
+      "by_origin": [
+        {
+          "origin": 2003,
+          "forecast": 218674,
+          "actual": 191560
+        },
+        {
+          "origin": 2004,
+          "forecast": 229410,
+          "actual": 160170
+        },
+        {
+          "origin": 2005,
+          "forecast": 233312,
+          "actual": 135385
+        },
+        {
+          "origin": 2006,
+          "forecast": 225824,
+          "actual": 111224
+        },
+        {
+          "origin": 2007,
+          "forecast": 208729,
+          "actual": 96355
+        },
+        {
+          "origin": 2008,
+          "forecast": 177369,
+          "actual": 93428
+        },
+        {
+          "origin": 2009,
+          "forecast": 144556,
+          "actual": 100212
+        },
+        {
+          "origin": 2010,
+          "forecast": 120321,
+          "actual": 103326
+        },
+        {
+          "origin": 2011,
+          "forecast": 96949,
+          "actual": 111662
+        },
+        {
+          "origin": 2012,
+          "forecast": 89722,
+          "actual": 115450
+        },
+        {
+          "origin": 2013,
+          "forecast": 93941,
+          "actual": 117125
+        },
+        {
+          "origin": 2014,
+          "forecast": 100590,
+          "actual": 115605
+        },
+        {
+          "origin": 2015,
+          "forecast": 110449,
+          "actual": 118457
+        },
+        {
+          "origin": 2016,
+          "forecast": 116082,
+          "actual": 143048
+        },
+        {
+          "origin": 2017,
+          "forecast": 117250,
+          "actual": 148613
+        },
+        {
+          "origin": 2018,
+          "forecast": 115082,
+          "actual": 150608
+        },
+        {
+          "origin": 2019,
+          "forecast": 115939,
+          "actual": 151879
+        },
+        {
+          "origin": 2020,
+          "forecast": 118942,
+          "actual": 151882
+        }
+      ]
+    },
+    "by_county_type": {
+      "Allegheny": {
+        "low_ratio": 0.6358,
+        "high_ratio": 1.5817,
+        "median_abs_pct_error": 0.3372,
+        "n": 18
+      },
+      "Other urban": {
+        "low_ratio": 0.4557,
+        "high_ratio": 1.2815,
+        "median_abs_pct_error": 0.246,
+        "n": 234
+      },
+      "Philadelphia": {
+        "low_ratio": 0.747,
+        "high_ratio": 2.4486,
+        "median_abs_pct_error": 0.8445,
+        "n": 18
+      },
+      "Philly suburbs": {
+        "low_ratio": 0.432,
+        "high_ratio": 1.5195,
+        "median_abs_pct_error": 0.3607,
+        "n": 72
+      },
+      "Rural": {
+        "low_ratio": 0.4417,
+        "high_ratio": 1.2639,
+        "median_abs_pct_error": 0.2975,
+        "n": 864
+      }
+    },
+    "county_type": {
+      "42001": "Rural",
+      "42003": "Allegheny",
+      "42005": "Rural",
+      "42007": "Other urban",
+      "42009": "Rural",
+      "42011": "Other urban",
+      "42013": "Rural",
+      "42015": "Rural",
+      "42017": "Philly suburbs",
+      "42019": "Rural",
+      "42021": "Rural",
+      "42023": "Rural",
+      "42025": "Rural",
+      "42027": "Rural",
+      "42029": "Philly suburbs",
+      "42031": "Rural",
+      "42033": "Rural",
+      "42035": "Rural",
+      "42037": "Rural",
+      "42039": "Rural",
+      "42041": "Other urban",
+      "42043": "Other urban",
+      "42045": "Philly suburbs",
+      "42047": "Rural",
+      "42049": "Other urban",
+      "42051": "Rural",
+      "42053": "Rural",
+      "42055": "Rural",
+      "42057": "Rural",
+      "42059": "Rural",
+      "42061": "Rural",
+      "42063": "Rural",
+      "42065": "Rural",
+      "42067": "Rural",
+      "42069": "Other urban",
+      "42071": "Other urban",
+      "42073": "Rural",
+      "42075": "Other urban",
+      "42077": "Other urban",
+      "42079": "Other urban",
+      "42081": "Rural",
+      "42083": "Rural",
+      "42085": "Rural",
+      "42087": "Rural",
+      "42089": "Rural",
+      "42091": "Philly suburbs",
+      "42093": "Rural",
+      "42095": "Other urban",
+      "42097": "Rural",
+      "42099": "Rural",
+      "42101": "Philadelphia",
+      "42103": "Rural",
+      "42105": "Rural",
+      "42107": "Rural",
+      "42109": "Rural",
+      "42111": "Rural",
+      "42113": "Rural",
+      "42115": "Rural",
+      "42117": "Rural",
+      "42119": "Rural",
+      "42121": "Rural",
+      "42123": "Rural",
+      "42125": "Rural",
+      "42127": "Rural",
+      "42129": "Other urban",
+      "42131": "Rural",
+      "42133": "Other urban"
+    }
+  },
+  "net_homes_per_permit": {
+    "decades": {
+      "2000s": {
+        "permits": 384774,
+        "net_added_homes": 317794,
+        "ratio": 0.8259
+      },
+      "2010s": {
+        "permits": 215817,
+        "net_added_homes": 175520,
+        "ratio": 0.8133
+      }
+    },
+    "mean_ratio": 0.8196,
+    "min_ratio": 0.8133,
+    "max_ratio": 0.8259
+  },
+  "raw_files_sha256": {
+    "baseline_backtest_hu_2000s/hu-est00int-tot.csv": "12a554d7ca3e30740031c7185117bc2c9fd5413b1c38fe57629d0440e08430db",
+    "baseline_backtest_hu_2020s/CO-EST2025-HU-42.xlsx": "468b17216c71976ba680ea2cc066d3a80d337b348937f20bda0d94ef1e90bc33",
+    "bps_county/co2000a.txt": "21b32f0c7feb3167ebf1aeb7b9a6bac0d578ec4b2fde508d7cb60aebce889a1e",
+    "bps_county/co2001a.txt": "2a5f0d09cdbfd9ff49503e2d8cf0f4713a695d2d8bd8a7134c3ed783c69d32b1",
+    "bps_county/co2002a.txt": "1589d7ad30482340222d2190abc7e79277e8177d188fdf9a48f90793ce008231",
+    "bps_county/co2003a.txt": "ad29556d307d825e8a24f91d9685be945a378aaaee1803f9ef9b9b5f5c70bcec",
+    "bps_county/co2004a.txt": "cd77b8e1b08f9de405eff71b3a538ddfbe41e443b620570f84275376a2742e4f",
+    "bps_county/co2005a.txt": "6d7eaa6bcf68dc83faea333eb297a065da853cec1971d93192b3c708222b67ad",
+    "bps_county/co2006a.txt": "4febdc23deaf4990d80335d57ef0c349e43d7fef77f6353ed96243f28c2b5e00",
+    "bps_county/co2007a.txt": "a62814b9133b080518589664a262598df4eb82a1aa1b967a2902ad6f39250a4e",
+    "bps_county/co2008a.txt": "86b33f74b43aad3f397579e47c9853e59bf58278750ffb9c5b9768c82532cba2",
+    "bps_county/co2009a.txt": "1d12c2c9616cb45a92344c78b785bf9274fd8ca7fd4c450aaf0d626b0b68763e",
+    "bps_county/co2010a.txt": "f2b077da9ffadb3ddd9ffca58218aa893c56a1c326b726ece00b13e3ccdab65f",
+    "bps_county/co2011a.txt": "2f812845ca47edc0a008f70acc901209f18a7c73519be0e55a75f01a2b94af50",
+    "bps_county/co2012a.txt": "c0421dfa5c55e8ab3fe3ece81d4bb4c2b0390275697ce118e3d2ce5dc4a9c28d",
+    "bps_county/co2013a.txt": "a0d11a159354d31fbe3c3b35adfd192b9ec5cb19e5927fb92f4a2ef20edafa29",
+    "bps_county/co2014a.txt": "70076b975483d22a3834b0e54886308d5182a5112c39d0a57d98bd6cde691b76",
+    "bps_county/co2015a.txt": "5f85e614b90f6a3b53e3f9425415221e014107567d8c23ec974dba5c50a0774e",
+    "bps_county/co2016a.txt": "6ff9421bd21ce5f0a3d4c986b20ef07118325871570e0aa3f97983ee7e1a5613",
+    "bps_county/co2017a.txt": "1e0d55f4706598f8971eba452a2fd2855a2d7b0ec1262c3dd246194968654456",
+    "bps_county/co2018a.txt": "7804746d2fd77346b6d981a607c12897051025741f1d17c29653bb5dde032e04",
+    "bps_county/co2019a.txt": "4ea529befaa1d93f8a20fe79c2aa4430456e91766e5ecf07ad4840457703b25b",
+    "bps_county/co2020a.txt": "04efba6d3ffecd19340dece9d76d01343f8b97647617c79422c04e227e2d7293",
+    "bps_county/co2021a.txt": "ce2c9aa7b7c036ddbc99d6dc398ddf71e4a0ad0fc2782db883b559ca264f14b6",
+    "bps_county/co2022a.txt": "0a88c16861ede81b04f8785e1c626e772510f33f1de9452f7592d86d308e2b5c",
+    "bps_county/co2023a.txt": "fab11d759e905ff61838b8dfa41c0f2082e150cad07a20c65ddd620a007aa158",
+    "bps_county/co2024a.txt": "a64c2dd19be96c469763c10d637575a584ef16a6878f451bba80c847bcafc8c6",
+    "bps_county/co2025a.txt": "5d523b1ff172c886ee7f2bc770c82c8c5470b5aaaec5f63441a18c621c80b30e"
+  }
+}

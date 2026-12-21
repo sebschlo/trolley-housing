@@ -1,30 +1,48 @@
-# Data Provenance
+# Data provenance
 
-Document every dataset your tool uses. The code license does **not** relicense data—each dataset carries its own terms, and you are responsible for them. Do not commit raw or large data to the repository; describe how to obtain it here and keep only small samples in `data/sample/`.
+The project uses public county data. Original downloads remain in the ignored `data/raw/` directory and are not included in the repository. The [model rebuild instructions](../model/README.md) document the commands for fetching inputs and building the interface data. The fetch log records source addresses and retrieval status. Local acquisition date: **November 6, 2026**.
 
-# Dataset Inventory
+## Dataset inventory
 
-Complete one row per dataset.
+| Dataset | Source and vintage | Access | Terms | Use |
+|---|---|---|---|---|
+| Building Permits Survey | U.S. Census Bureau, annual county files, 2000 to 2025 | [BPS](https://www.census.gov/construction/bps/) | U.S. federal public data | County permits by structure type. The baseline uses 2022 to 2025. |
+| American Community Survey | Census, 2020 to 2024 five year county tables | [ACS](https://www.census.gov/programs-surveys/acs/data/data-via-api.html) | U.S. federal public data | Housing stock, tenure, structure type and age, population, income, values, and vacancy. |
+| County geography | Census cartographic boundary files, 2024 | [Cartographic boundaries](https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html) | U.S. federal public data | Pennsylvania county boundaries and land area, simplified for display. |
+| QCEW | U.S. Bureau of Labor Statistics, county series, 2014 to 2025 | [QCEW](https://www.bls.gov/cew/downloadable-data-files.htm) | U.S. federal public data | Exploratory labor context. These data do not enter the scenario calculations. Suppressed values remain missing. |
+| Survey of Construction | U.S. Census Bureau, Characteristics of New Housing, Northeast regional tables | [SOC tables](https://www.census.gov/construction/chars/) | U.S. federal public data | Reference benchmarks for the construction feasibility worksheet and cost assumptions. |
+| FHFA House Price Index | Federal Housing Finance Agency county series | [FHFA HPI](https://www.fhfa.gov/data/hpi) | U.S. federal public data | Exploratory comparison of 2019 to 2024 price index growth and 2022 to 2025 permits per 1,000 ACS housing units. This series does not enter the scenario calculations. Missing values remain missing. |
+| Pennsylvania housing need projections | Pennsylvania DCED Housing Action Plan, 2026 | [Housing Action Plan](https://dced.pa.gov/housing-and-development/pennsylvania-housing-action-plan/) | Commonwealth publication; public | Story context only. The plan says Pennsylvania needs 450,000 homes by 2035, projects a shortfall of nearly 185,000 at current construction rates, and reports more than one million cost burdened households. The chart’s 45,000 homes per year line divides 450,000 by ten. It is a simple pace for comparison, not a measured annual demand series. None of these figures enters Missing Units or is allocated across counties. |
+| Philadelphia property assessments | City of Philadelphia, Office of Property Assessment, current certified year (column subset; no owner names or mailing addresses) | [OpenDataPhilly](https://opendataphilly.org/datasets/philadelphia-properties-and-current-assessments/) | City of Philadelphia open data terms (free reuse, attribution) | Single family parcels and zoning for the missing middle calibration and the new-home premium check. |
+| Philadelphia permits | City of Philadelphia, Licenses and Inspections, building, zoning and demolition permits 2007 onward (column subset) | [OpenDataPhilly](https://opendataphilly.org/datasets/licenses-and-inspections-building-permits/) | City of Philadelphia open data terms (free reuse, attribution) | Conversions to two to six homes by zoning district (missing middle calibration). |
+| Allegheny County assessments | Allegheny County Office of Property Assessments (column subset) | [WPRDC](https://data.wprdc.org/dataset/property-assessments) | CC0 | New-home premium check. |
+| Census housing unit estimates | Census Population Estimates Program, county housing units 2000 to 2025 | [PEP housing units](https://www.census.gov/programs-surveys/popest.html) | U.S. federal public data | Net homes per permit from decennial counts (baseline back-test). |
+| Reference city counts | Federal Reserve Bank of Minneapolis (2026); City of Portland (2023) | Linked in `model/scripts/benchmark_missing_middle.py` | Published figures, cited | Benchmark for the missing middle rate. |
+| Suburban county parcels | Bucks (202605), Chester (202610) and Montgomery (202512) county parcel layers via PASDA; Delaware County Board of Assessments parcel map service (column subsets: parcel id, land use, municipality; no owner names or addresses) | [PASDA](https://www.pasda.psu.edu/), [Delaware County GIS](https://gis.delcopa.gov/arcgis/rest/services/AssessmentViewers/Parcels/MapServer) | PASDA open data with attribution to each county; Delaware County's service states no license | Lot area of single family parcels for the ADU lot-room measure. Only county aggregates are kept. |
+| Building footprints | Microsoft Global ML Building Footprints, release 2026-02-03, nine tiles over southeastern Pennsylvania | [GitHub](https://github.com/microsoft/GlobalMLBuildingFootprints) | Open Database License (ODbL) 1.0; attribution required | Building cover on each suburban parcel for the ADU lot-room measure. |
+| Development fees | Philadelphia L&I construction permit fees (Rev. 7.2026), zoning fee schedule (2024), Water Department rates and charges (FY26–27), Development Impact Tax; Berks County sewer tapping fee survey (2010); Greene Township Act 209 ordinance (2024); BLS CPI-U | Linked in `model/scripts/pa_fee_case.py` | Public government documents | Itemized Pennsylvania fee per new home for the fee scenario. |
+| Scenario export | Trolley Housing calculations | Generated locally | Team created | 67 county records, statewide permit history, assumptions, and simplified county geometry and a separate basemap of surrounding state outlines. |
 
-| Dataset | Source | Version / vintage | Access date | License / terms | Category |
-| ------- | ------ | ----------------- | ----------- | --------------- | -------- |
-| [name]  | [org + URL] | [year/release] | [YYYY-MM-DD] | [e.g., public domain, CC BY 4.0] | [public / state-provided / third-party / team-created] |
+Exact source addresses are catalogued in [`model/sources.toml`](../model/sources.toml). Parsing and build steps are in [`model/pa_data.py`](../model/pa_data.py) and [`model/scripts/build_dashboard.py`](../model/scripts/build_dashboard.py).
 
-Categories:
+## Archiving the raw inputs
 
-- **Public** — nationally available public datasets (e.g., Census/ACS, BLS).
-- **State-provided** — datasets supplied by participating states for the challenge.
-- **Third-party** — commercial, nonprofit, academic, or online sources.
-- **Team-created** — datasets you built or materially modified.
+Publishers update and sometimes withdraw files, and the city parcel extracts change daily. `model/scripts/archive_raw.py archive` bundles every raw file the model's manifests list, after checking each against the SHA-256 recorded in `data/raw/fetch_log.json`, with a manifest of URL, size, checksum, access time, publisher and license (about 150 MB compressed). `archive_raw.py restore <bundle>` unpacks it into `data/raw/`, refusing any file whose checksum does not match. With a restored bundle, the calibration scripts reproduce the committed files in `model/calibration/` exactly, which the tests check. Attach the bundle to the submission release or a Zenodo record after confirming each source's terms.
 
-# Cleaning and Preparation
+## Map geography
 
-[For each dataset, describe the cleaning, joining, filtering, or transformation steps you applied, and any assumptions those steps embed.]
+The dashboard uses the [versioned display geography](../data/reference/dashboard-geography.json) derived from the Census Bureau’s [2024 county cartographic boundary archive](https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_us_county_500k.zip). The file records the source archive name and SHA-256 checksum. Each rebuild verifies the archive and reads county identifiers, names, and land area from its attribute table. The build copies the display geometry from the versioned input into the browser bundle so changes to the model or its dependencies preserve the map.
 
-# Known Limitations
+The snapshot’s original processing filtered to Pennsylvania’s 67 counties and simplified the polygons in EPSG 5070 at 2,000 meters with topology preservation. For surrounding state outlines, it selected counties intersecting the longitude and latitude bounds −88, 35, −67, and 46, dissolved them by state, and simplified in the same projection at 3,000 meters. Both sets were converted to WGS84 and rounded to five decimal places. Refresh the snapshot and its source checksum together when adopting a new geography vintage.
 
-[Coverage gaps, staleness, geographic mismatches, or quality issues a user should know about.]
+## Cleaning and limits
 
-# Restricted, Sensitive, or Personal Data
+**Attribution.** The ADU lot-room shares contain information from Microsoft Global ML Building Footprints, © Microsoft, made available under the [Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/). The county shares are a produced work from that database; the footprints themselves are not redistributed. County parcel data are credited to Bucks, Chester, Delaware and Montgomery counties.
 
-[State whether any dataset involves individuals, households, addresses, facilities, or restricted records. If you used de-identified or aggregated data, describe the method and any re-identification or small-cell risk. Do not use sensitive, confidential, or restricted-use data unless the [Challenge Handbook](https://housingchallenge.turnout.rocks/handbook.html) and the [Official Rules](https://housingchallenge.turnout.rocks/rules.html) expressly permit it and you can document that permission.]
+Source files are retained as received and excluded from version control. The Building Permits Survey is parsed to county code, year, total permits, and structure type counts. The baseline averages each county’s annual totals from 2022 to 2025. ACS estimates join by five digit county code. The interface data include public and derived inputs with assumption based policy additions. Rebuild the export after changing sources or assumptions.
+
+The dashboard bundle contains county aggregates. The Philadelphia permit comparison described in the methodology informs a scenario assumption. The dashboard contains no household, address, or parcel records. ACS estimates carry sampling error. The permit survey measures authorizations rather than starts or completions and depends on local reporting. County totals conceal local differences. ACS stock does not identify legal parcel eligibility. BLS suppression and incomplete FHFA coverage affect the exploratory comparisons. Federal public status does not automatically extend to third party material in source packages. Review source terms before sharing original downloads. Data keep their own terms and are not relicensed by the project’s code license.
+
+## AI disclosure
+
+We used AI assistants throughout this project, mostly GitHub Copilot, ChatGPT (including OpenAI Codex) and Claude. The team made the modeling decisions, checked the results, and is responsible for all submitted code, numbers and text. No AI model or hosted AI service runs inside the tool. See [Disclosures](DISCLOSURES.md).

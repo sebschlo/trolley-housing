@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Explore how three housing reforms could affect permits across Pennsylvania’s 67 counties.">
+  <title>Missing Units | Pennsylvania Housing Policy Explorer</title>
+  <link rel="stylesheet" href="styles.css?v=20261219-docs2">
+  <script type="module" src="app.js?v=20261211-officehours2"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <button class="brand" type="button" data-go="landing" aria-label="Missing Units home">
+        <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+        <span class="brand-wordmark">MISSING<span>UNITS</span><b>.</b></span>
+      </button>
+      <nav class="topnav" aria-label="Main navigation">
+        <button class="nav-tab" type="button" data-view="dashboard">Dashboard</button>
+        <button class="nav-tab" type="button" data-view="method">Methodology</button>
+        <button class="nav-tab" type="button" data-view="sources">Data sources</button>
+      </nav>
+      <div class="top-actions">
+        <button class="export-button" id="exportCsv" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v3h14v-3"/></svg> Export CSV</button>
+      </div>
+    </header>
+
+    <main class="landing-view story-view" id="landingView">
+      <section class="story-cover">
+        <div class="cover-geography" aria-hidden="true">
+          <svg id="coverCountyMap" viewBox="0 0 760 355" role="presentation"><g id="coverCountyPaths"></g></svg>
+          <span>67 COUNTIES <i></i> PERMIT RATE, LOW TO HIGH, 2022 TO 2025</span>
+        </div>
+        <div class="story-cover-copy">
+          <div class="eyebrow landing-kicker">A TROLLEY HOUSING DATA STORY <span class="bullet">/</span> PENNSYLVANIA</div>
+          <h1>Where could Pennsylvania make room for <em>more homes?</em></h1>
+          <p class="landing-lede">Pennsylvania projects it will need 450,000 new homes by 2035. At current construction rates, the state projects a shortfall of nearly 185,000. This story examines what the available data can show, where its limits lie, and how three policy scenarios might change the outlook.</p>
+          <div class="cover-byline">BY SEBASTIAN SCHLOESSER AND HAO LEE <span>·</span> 6 MIN READ</div>
+          <nav class="cover-nav" aria-label="Explore the project"><button type="button" data-go="dashboard">Explore dashboard <b>↗</b></button><button type="button" data-go="method">Methodology <b>↗</b></button><button type="button" data-go="sources">Data sources <b>↗</b></button></nav>
+        </div>
+        <a class="story-scroll" href="#story-start"><span>SCROLL TO EXPLORE</span><b aria-hidden="true">↓</b></a>
+      </section>
+
+      <section class="story-content" id="story-start">
+          <div class="story-scene">
+            <article class="story-chapter" data-story-chapter="need">
+            <div class="story-chapter-index">01 <span>THE NEED</span></div>
+            <h2>The question is not simply how many permits Pennsylvania issues.</h2>
+            <p class="story-dropcap">Pennsylvania needs 450,000 new homes by 2035 to meet projected demand and is on track to fall nearly 185,000 short at current construction rates.</p>
+            <p>That projection is statewide context, not a result of this tool. The bars on the right show building permits, or authorizations to build, against the annual pace implied by the state projection. They do not show completed homes or prove how much any policy will add.</p>
+            <p>More than one million Pennsylvania households spend over 30 percent of their income on housing, according to the state plan. A shortage is felt in prices, rents, crowding, and the difficulty of finding a home near work and family. A permit count alone cannot capture that strain.</p>
+            </article>
+            <figure class="story-history-card story-visual-card" aria-labelledby="storyHistoryTitle">
+              <div class="story-chart-kicker">THE HOUSING NEED <span>·</span> PENNSYLVANIA</div>
+              <div class="cover-figure-number" id="storyDemandNeed">...</div>
+              <div class="cover-figure-label">new homes the state projects it needs by 2035</div>
+              <h2 id="storyHistoryTitle">Permits and the need for homes</h2>
+              <p class="story-chart-deck">Annual permits compared with an implied need pace</p>
+              <div class="cover-chart-legend"><span><i class="legend-permits"></i>Annual permits</span><span><i class="legend-demand"></i>Implied need pace · 45,000 per year</span></div>
+              <div class="cover-bars-wrap"><div class="cover-bars" id="storyHistoricalChart" role="group" aria-label="Pennsylvania annual permits from 2000 through 2025 compared with the state plan's implied annual need pace"></div><div class="demand-line" id="storyDemandLine" aria-hidden="true"></div><div class="demand-line-label" id="storyDemandLineLabel" aria-hidden="true">45k per year implied need</div><div class="trend-tooltip" id="storyTrendTooltip" role="tooltip" hidden></div></div>
+              <div class="history-years"><span>2000</span><span>2025</span></div>
+              <p class="cover-chart-note">The plan’s projection of 450,000 homes is shown as a steady annual pace for context. It is not a measured demand series, and permits are not completions.</p>
+              <p class="cover-source">Need and shortfall figures: <a href="https://dced.pa.gov/housing-and-development/pennsylvania-housing-action-plan/" target="_blank" rel="noopener noreferrer">Pennsylvania Housing Action Plan, 2026 ↗</a></p>
+              <figcaption>U.S. Census Building Permits Survey · authorizations, not completions</figcaption>
+            </figure>
+          </div>
+          <div class="story-scene">
+            <article class="story-chapter" data-story-chapter="distribution">
+            <div class="story-chapter-index">02 <span>A SPIKE IN THE SERIES</span></div>
+            <h2>One exceptional year can distort the story.</h2>
+            <p class="story-dropcap">Pennsylvania recorded <strong id="story2021State">...</strong> permitted units in 2021. Philadelphia accounted for <strong id="story2021Philly">...</strong> of them. By 2025, the statewide total was <strong id="story2025State">...</strong>.</p>
+            <p>The spike is visible in the Census permit history. It is a reason to inspect the years behind a baseline, but it does not explain why permitting changed. Missing Units uses the 2022 to 2025 average for its comparison baseline. <span id="storyBaselineRange"></span></p>
+            <p>Statewide totals can also conceal sharp differences from one county to another. The map tracks permits per 1,000 existing homes from 2022 to 2025, a later period that offers a more comparable view of recent building activity.</p>
+            </article>
+            <figure class="story-county-map-card story-visual-card" aria-labelledby="storyMapTitle">
+              <div class="story-chart-kicker">A COUNTY LENS <span>·</span> 67 BOUNDARIES</div>
+              <h2 id="storyMapTitle">Where does building activity cluster?</h2>
+              <svg id="storyCountyMap" viewBox="0 0 760 355" role="group" aria-label="Pennsylvania counties shaded by recent permits per 1,000 housing units"><g id="storyCountyPaths"></g><g id="storyCountyHighlights" pointer-events="none"></g></svg>
+              <div class="story-map-legend"><span>Lower permit rate</span><div class="legend-ramp"><span></span><span></span><span></span><span></span><span></span></div><span>Higher</span></div>
+              <figcaption id="storyMapReadout">Choose a county to see its permit rate.</figcaption>
+            </figure>
+          </div>
+          <div class="story-scene">
+            <article class="story-chapter" data-story-chapter="housing">
+            <div class="story-chapter-index">03 <span>THE HOUSING STOCK</span></div>
+            <h2>Most homes are single family. Much of the stock is older.</h2>
+            <p>ACS estimates show the housing base behind the county comparisons. Most homes are single family, and much of the stock is older. These measures describe the homes that exist, not parcels where a reform is legal or feasible. The estimates appear in the chart on the right.</p>
+            </article>
+            <figure class="story-stock-card story-visual-card" aria-labelledby="storyStockTitle">
+              <div class="story-chart-kicker">THE HOUSING STOCK <span>·</span> PENNSYLVANIA</div>
+              <h2 id="storyStockTitle">The homes behind the estimates</h2>
+              <p class="story-chart-deck">Share of statewide housing units</p>
+              <div class="story-stock-stats" aria-label="Pennsylvania housing stock characteristics">
+                <div class="story-stock-row"><div><strong id="storySfShare">...</strong><span>single family detached or attached</span></div><span class="story-mini-track"><i id="storySfBar"></i></span></div>
+                <div class="story-stock-row"><div><strong id="storySmallMultiShare">...</strong><span>in two to four unit buildings</span></div><span class="story-mini-track"><i id="storySmallMultiBar"></i></span></div>
+                <div class="story-stock-row"><div><strong id="storyOlderShare">...</strong><span>built before 1980</span></div><span class="story-mini-track"><i id="storyOlderBar"></i></span></div>
+              </div>
+              <figcaption>Source: ACS 2020 to 2024 five year estimates. Shares sum county estimates statewide.</figcaption>
+            </figure>
+          </div>
+          <div class="story-scene">
+            <article class="story-chapter" data-story-chapter="markets">
+            <div class="story-chapter-index">04 <span>MARKET SIGNALS</span></div>
+            <h2>Do rising home values track with permit rates?</h2>
+            <p>This county comparison brings two exploratory datasets together: FHFA home price growth and recent BPS permits relative to the existing housing stock. The chart can reveal patterns worth investigating, but it cannot show what causes them.</p>
+            <p>Each point represents a county. Home price growth runs along the horizontal axis; permits per 1,000 existing homes run up the vertical axis. Hover or focus a point to see its county.</p>
+            <p class="story-data-note">The exploration also checks <a href="https://www.bls.gov/cew/downloadable-data-files.htm" target="_blank" rel="noopener noreferrer">BLS construction employment and pay</a> as possible context for building capacity. Values for smaller counties are often withheld, so these data are exploratory and do not enter the scenario calculations.</p>
+            </article>
+            <figure class="story-scatter-figure story-visual-card" aria-labelledby="storyMarketsTitle">
+              <div class="story-chart-kicker">MARKET SIGNALS <span>·</span> COUNTY COMPARISON</div>
+              <h2 id="storyMarketsTitle">Do rising home values track with permits?</h2>
+              <p class="story-chart-deck">FHFA price growth and annual permits per 1,000 homes</p>
+              <svg id="storyRelationshipChart" class="story-scatter" viewBox="0 0 620 330" role="img" aria-label="Scatter plot of county home price growth versus annual permits per 1,000 housing units"></svg>
+              <div class="trend-tooltip scatter-tooltip" id="storyScatterTooltip" role="tooltip" hidden></div>
+              <figcaption>2019 to 2024 FHFA HPI growth × 2022 to 2025 average permits per 1,000 ACS housing units · <span id="storyHpiCoverage">...</span> counties with HPI coverage</figcaption>
+            </figure>
+          </div>
+          <div class="story-scene">
+            <article class="story-chapter" data-story-chapter="scenarios">
+            <div class="story-chapter-index">05 <span>THREE POLICY PATHS</span></div>
+            <h2>Change the rules. Compare the arithmetic.</h2>
+            <p>We began with a practical question: which local rule changes could open more ways to add homes in Pennsylvania? The answer may differ by place. A homeowner might add an accessory apartment in one county, while another place may have older detached homes that could support small scale redevelopment. Lower fees address a different barrier: the cost of building.</p>
+            <p>To compare those paths, we paired recent county permit history with Census estimates of housing type, ownership, and age. Each scenario starts from the same baseline and estimates how many more homes it could add to the housing stock over five years, net of demolitions and homes already on the lot. The ADU case draws on places with similar laws. For missing middle, attached homes like rowhouses and twins use the conversion rate seen in Philadelphia. Detached homes make up about three quarters of Pennsylvania’s single-family homes and use the lower rate Portland and Minneapolis saw after legalizing middle housing. The fee case compares the benchmark savings with county building costs and uses a published estimate of how builders respond to lower costs.</p>
+            <p class="story-interpretation" id="storyScenarioInsight"></p>
+            </article>
+            <figure class="story-chart story-visual-card" aria-labelledby="storyChartTitle">
+              <div class="story-chart-kicker">POLICY SCENARIO COMPARISON <span>·</span> FIVE YEARS</div>
+              <h2 id="storyChartTitle">Potential net homes beyond the baseline</h2>
+              <p class="story-chart-deck">Central estimates by policy</p>
+              <div class="story-chart-rows" id="storyScenarioChart"></div>
+              <div class="story-chart-readout"><span id="storyChartSelection">Five year addition</span><strong id="storyChartValue">...</strong></div>
+              <figcaption id="storyScenarioRange" hidden></figcaption>
+            </figure>
+          </div>
+          <div class="story-scene story-scene-text-only">
+            <article class="story-chapter" data-story-chapter="limits">
+            <div class="story-chapter-index">06 <span>THE GAP AND THE MODEL</span></div>
+            <h2>The housing shortfall is context for the story, not an output of this model.</h2>
+            <p>Pennsylvania’s Housing Action Plan says the Commonwealth is projected to fall short by nearly 185,000 homes by 2035 at current construction rates. That is an official statewide projection; Missing Units does not estimate or allocate that gap across counties.</p>
+            <p>Our baseline extends a recent permit average. The policy estimates use rates from comparable places and published studies, with low and high ranges. Pennsylvania has yet to carry out these reforms statewide, so those rates come from other settings. The challenge uses $50,000 as its fee benchmark, and real Pennsylvania fees are likely well below that, so the fee estimate is likely an upper bound. The scenarios show how the arithmetic changes.</p>
+            <p><a href="https://dced.pa.gov/housing-and-development/pennsylvania-housing-action-plan/" target="_blank" rel="noopener noreferrer">Read the Pennsylvania Housing Action Plan ↗</a></p>
+            </article>
+          </div>
+      </section>
+
+      <section class="story-end">
+        <div><span class="eyebrow">MISSING UNITS / PENNSYLVANIA</span><h2>Continue into the model.</h2><p>Compare the scenarios, inspect the counties, or read the assumptions behind the preview.</p></div>
+        <nav class="landing-actions" aria-label="Explore Missing Units"><button class="landing-cta" type="button" data-go="dashboard">Explore dashboard <span aria-hidden="true">↗</span></button><button class="landing-secondary" type="button" data-go="method">Understand methodology <span aria-hidden="true">↗</span></button><button class="landing-secondary" type="button" data-go="sources">Explore data sources <span aria-hidden="true">↗</span></button></nav>
+      </section>
+      <footer class="landing-footer"><span>MADE BY <strong>TROLLEY HOUSING</strong></span><span>Sebastian Schloesser <b>·</b> Hao Lee</span><span>PUBLIC DATA + ASSUMPTION SANDBOX</span><span>BUILT WITH AI ASSISTANCE (COPILOT, CHATGPT, CLAUDE)</span><button type="button" class="footer-link" data-go="sources">DOCUMENTS + AI DISCLOSURE ↓</button></footer>
+    </main>
+
+    <div class="workspace" id="dashboardView" hidden>
+      <aside class="sidebar">
+        <div class="sidebar-head">
+          <div class="eyebrow">PICK A FUTURE</div>
+          <h2>What could change?</h2>
+          <p>Each reform is measured against the same baseline.</p>
+        </div>
+        <div class="side-section">
+          <div class="field-heading">Policy scenario</div>
+          <div class="scenario-list" role="radiogroup" aria-label="Policy scenario">
+            <button class="scenario-option active" data-scenario="baseline" type="button" role="radio" aria-checked="true"><span class="scenario-number">00</span><span class="scenario-copy"><strong>Existing policy</strong><small>Recent average baseline</small></span><span class="radio-dot"></span></button>
+            <button class="scenario-option" data-scenario="adu" type="button" role="radio" aria-checked="false"><span class="scenario-number">01</span><span class="scenario-copy"><strong>ADU legalization</strong><small>One additional unit</small></span><span class="radio-dot"></span></button>
+            <button class="scenario-option" data-scenario="middle" type="button" role="radio" aria-checked="false"><span class="scenario-number">02</span><span class="scenario-copy"><strong>Missing middle housing</strong><small>2 to 6 units per lot</small></span><span class="radio-dot"></span></button>
+            <button class="scenario-option" data-scenario="fees" type="button" role="radio" aria-checked="false"><span class="scenario-number">03</span><span class="scenario-copy"><strong>Development fees</strong><small>50% reduction</small></span><span class="radio-dot"></span></button>
+          </div>
+        </div>
+        <div class="side-section slim">
+          <div class="field-heading range-heading">
+            Estimate range
+            <button class="help-tip" id="rangeInfo" type="button" aria-label="About estimate ranges" aria-describedby="rangeHelp">i</button>
+            <span id="rangeHelp" class="sr-only">Low, Central, and High test weaker, reference, and stronger responses to each reform. Each reform varies the factors most relevant to how it adds housing.</span>
+          </div>
+          <div class="segmented" role="group" aria-label="Estimate range" aria-describedby="rangeAssumption">
+            <button data-range="low" type="button">Low</button>
+            <button data-range="central" class="active" type="button">Central</button>
+            <button data-range="high" type="button">High</button>
+          </div>
+          <p class="range-assumption" id="rangeAssumption" aria-live="polite"><strong id="rangeFactor"></strong> <span id="rangeRationale">Choose a reform to see the assumption behind each estimate.</span></p>
+          <p class="range-joint" id="rangeJoint" hidden></p>
+        </div>
+        <div class="sidebar-bottom">
+          <section class="map-legend" aria-labelledby="legendTitle">
+            <h3 id="legendTitle">Baseline net homes per county</h3>
+            <div id="mapLegendScale">
+              <div id="mapLegendRamp" class="map-legend-ramp" aria-hidden="true"></div>
+              <div class="map-legend-ticks"><span id="legendStart">0</span><span id="legendMiddle"></span><span id="legendEnd"></span></div>
+            </div>
+            <p id="legendNote">Column height and color</p>
+          </section>
+          <div class="sidebar-note"><span class="small-circle" aria-hidden="true">i</span><span>Scenario additions use illustrative assumptions.</span></div>
+        </div>
+      </aside>
+
+      <main class="main-panel" aria-label="Pennsylvania housing dashboard">
+        <div class="map-shell" id="mapShell">
+          <p class="sr-only" id="countyMapHelp">In 3D, drag with the middle mouse button to orbit. Use the arrow keys to move between counties and Enter to select one.</p>
+          <svg id="countyMap" role="group" aria-label="Interactive map of Pennsylvania counties" aria-describedby="countyMapHelp">
+            <g id="mapScene">
+              <g id="mapContext" aria-hidden="true"></g>
+              <g id="countyPaths"></g>
+              <g id="countyHighlights" pointer-events="none" aria-hidden="true"></g>
+              <g id="countyColumns" aria-hidden="true"></g>
+              <g id="mapLabels" aria-hidden="true"></g>
+            </g>
+          </svg>
+          <div id="mapTooltip" class="map-tooltip" role="tooltip" hidden></div>
+        </div>
+
+        <div class="map-dimmer" aria-hidden="true"></div>
+
+        <div class="map-heading">
+          <h1>How much housing<br> could these policies add?</h1>
+          <section class="map-summary floating-panel" aria-label="Statewide estimate">
+            <div class="map-summary-focus"><strong id="kpiAdditional">0</strong><span>Estimated additions</span></div>
+            <div><strong id="kpiBaseline">0</strong><span id="kpiBaselineLabel">Baseline net homes</span></div>
+            <div><strong id="kpiPercent">0.0%</strong><span>vs. baseline</span></div>
+          </section>
+          <section class="map-measure floating-panel" aria-labelledby="mapMeasureLabel">
+            <h2 id="mapMeasureLabel">Map shows</h2>
+            <div class="segmented" role="group" aria-label="Map metric">
+              <button type="button" data-map-measure="units" class="active" aria-pressed="true">Units</button>
+              <button type="button" data-map-measure="share" aria-pressed="false">% of stock</button>
+            </div>
+          </section>
+        </div>
+
+        <div class="county-dock">
+          <section class="county-snapshot floating-panel" aria-labelledby="countySnapshotTitle">
+            <h2 id="countySnapshotTitle">County snapshot</h2>
+            <div class="select-wrap">
+              <select id="countySelect" aria-label="Choose a county"><option value="all">All 67 counties</option></select><span aria-hidden="true">⌄</span>
+            </div>
+            <p class="county-prompt" id="countyPrompt">Select a county on the map to see its estimate.</p>
+            <div class="county-snapshot-metrics" id="countyMetrics" hidden>
+              <div class="snapshot-additions"><span>Estimated additions</span><strong id="detailNet">0</strong></div>
+              <div><span>Of housing stock</span><strong id="detailStockShare">0%</strong></div>
+              <div><span>Baseline net homes</span><strong id="detailBase">0</strong></div>
+              <div><span>Net homes with reform</span><strong id="detailForecast">0</strong></div>
+            </div>
+            <details class="county-estimate-details" id="countyEstimateDetails" hidden>
+              <summary>About this estimate</summary>
+              <p id="countyNarrative"></p>
+            </details>
+          </section>
+          <button class="floating-panel statistics-toggle" id="statisticsToggle" type="button" aria-expanded="false" aria-controls="statisticsPanel">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 16v-4m5 4V8m5 8V4m5 12V2"/></svg>
+            Statistics
+          </button>
+          <div class="statistics-slide" id="statisticsSlide" inert>
+            <div class="statistics-clip">
+              <section id="statisticsPanel" class="county-chart-panel floating-panel" aria-labelledby="countyChartTitle">
+                <div class="county-chart-heading">
+                  <div><h2 id="countyChartTitle">Statistics</h2><p id="countyChartSummary">Five year net homes · highest first</p></div>
+                  <button class="chart-close" id="statisticsClose" type="button" aria-label="Close statistics">×</button>
+                </div>
+                <div class="county-chart-controls">
+                  <div class="chart-measures" role="group" aria-label="County comparison metric"><button type="button" data-measure="units" aria-pressed="false">Additional units</button><button type="button" data-measure="share" aria-label="Added percent of baseline permits" aria-pressed="false">Added % of baseline</button><button type="button" data-measure="total" class="active" aria-pressed="true">Total permits</button></div>
+                  <label class="chart-sort">Sort <select id="countyChartSort" aria-label="Sort counties"><option value="desc">High to low</option><option value="asc">Low to high</option></select></label>
+                </div>
+                <div class="county-chart-plot"><div id="chartAxisLeft" class="chart-y-axis" aria-hidden="true"></div><div id="countyComparisonChart" class="county-bars" role="group" aria-label="County comparison chart"></div><div id="chartAxisRight" class="chart-y-axis" aria-hidden="true"></div></div>
+                <div class="chart-footnote"><span>Select a bar to highlight its county.</span><span>67 counties</span></div>
+              </section>
+            </div>
+          </div>
+        </div>
+
+        <div class="map-tools">
+          <div class="map-navigation">
+            <div class="floating-panel segmented map-view-control" role="group" aria-label="Map view">
+              <button type="button" data-map-mode="3d" class="active" aria-pressed="true">3D</button>
+              <button type="button" data-map-mode="2d" aria-pressed="false">2D</button>
+            </div>
+            <div class="floating-panel map-zoom" role="group" aria-label="Map zoom">
+              <button type="button" id="mapZoomIn" aria-label="Zoom in">+</button>
+              <button type="button" id="mapZoomOut" aria-label="Zoom out">−</button>
+              <button type="button" id="mapReset" aria-label="Reset map view" title="Reset map view">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3H3v4m10-4h4v4M3 13v4h4m10-4v4h-4"/><circle cx="10" cy="10" r="2.5"/></svg>
+              </button>
+            </div>
+          </div>
+          <span class="map-attribution">Boundaries · U.S. Census Bureau, 2024</span>
+        </div>
+
+      </main>
+    </div>
+
+<main class="info-view method-view" id="methodView" hidden>
+      <article class="method-editorial" aria-labelledby="methodTitle">
+        <header class="method-header">
+          <p class="eyebrow dark">MODEL / METHODOLOGY</p>
+          <h1 id="methodTitle">How the estimates are made</h1>
+          <p class="method-deck">Missing Units starts with a recent county permit pace, then applies evidence-based assumptions for three housing reforms. Each policy is tested on its own over 2027–2031, showing how the estimates change across Pennsylvania’s 67 counties.</p>
+          <p class="method-meta"><span>Five-year horizon</span><span>2027–2031</span><span>Net change in housing stock</span></p>
+        </header>
+
+        <div id="methodWalkthrough" class="wt"></div>
+
+        <button type="button" class="return-button" data-go="dashboard">← Back to dashboard</button>
+      </article>
+    </main>
+
+    <main class="info-view" id="sourcesView" hidden>
+      <div class="info-container">
+        <div class="eyebrow dark">MODEL / SOURCES</div>
+        <h1>Data and provenance.</h1>
+        <p class="info-lede">The analysis combines public permit records, housing estimates, price trends, and county boundaries. This page describes where each dataset enters the project. The repository includes the build steps and a complete source record.</p>
+        <div class="source-table">
+          <div class="source-header"><span>DATASET</span><span>ROLE IN THE ANALYSIS</span><span>ACCESS</span></div>
+          <div class="source-row"><strong>U.S. Census Building Permits Survey</strong><span>Annual county permit authorizations, including Census imputations</span><a href="https://www.census.gov/construction/bps/" target="_blank" rel="noopener noreferrer">Official source ↗</a></div>
+          <div class="source-row"><strong>American Community Survey</strong><span>Housing stock, home type, tenure, age, rent, and value</span><a href="https://www.census.gov/programs-surveys/acs/data/data-via-api.html" target="_blank" rel="noopener noreferrer">Official source ↗</a></div>
+          <div class="source-row"><strong>BLS QCEW</strong><span>Exploratory labor context; excluded from scenario formulas</span><a href="https://www.bls.gov/cew/downloadable-data-files.htm" target="_blank" rel="noopener noreferrer">Official source ↗</a></div>
+          <div class="source-row"><strong>U.S. Census Survey of Construction</strong><span>Northeast regional benchmarks for construction feasibility</span><a href="https://www.census.gov/construction/chars/" target="_blank" rel="noopener noreferrer">Official source ↗</a></div>
+          <div class="source-row"><strong>FHFA House Price Index</strong><span>Exploratory county price context; excluded from scenario formulas</span><a href="https://www.fhfa.gov/data/hpi" target="_blank" rel="noopener noreferrer">Official source ↗</a></div>
+          <div class="source-row"><strong>U.S. Census Cartographic Boundary Files</strong><span>Boundaries for Pennsylvania’s 67 counties</span><a href="https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html" target="_blank" rel="noopener noreferrer">Official source ↗</a></div>
+          <div class="source-row"><strong>Census housing unit estimates</strong><span>Decennial housing unit counts behind the 0.82 net homes per permit</span><a href="https://www.census.gov/programs-surveys/popest.html" target="_blank" rel="noopener noreferrer">Official source ↗</a></div>
+          <div class="source-row"><strong>Philadelphia property assessments and permits</strong><span>Missing middle conversion rates by zoning district; lot room for ADUs; new-home price premium</span><a href="https://opendataphilly.org/datasets/philadelphia-properties-and-current-assessments/" target="_blank" rel="noopener noreferrer">Official source ↗</a></div>
+          <div class="source-row"><strong>Allegheny County assessments</strong><span>Lot room for ADUs; new-home price premium</span><a href="https://data.wprdc.org/dataset/property-assessments" target="_blank" rel="noopener noreferrer">Official source ↗</a></div>
+          <div class="source-row"><strong>Bucks, Chester and Montgomery county parcels (PASDA)</strong><span>Single-family lot areas for the ADU lot-room measure</span><a href="https://www.pasda.psu.edu/" target="_blank" rel="noopener noreferrer">Official source ↗</a></div>
+          <div class="source-row"><strong>Delaware County parcels</strong><span>Single-family lot areas for the ADU lot-room measure</span><a href="https://gis.delcopa.gov/arcgis/rest/services/AssessmentViewers/Parcels/MapServer" target="_blank" rel="noopener noreferrer">Official source ↗</a></div>
+          <div class="source-row"><strong>Microsoft Global ML Building Footprints</strong><span>Building cover on suburban lots for the ADU lot-room measure; © Microsoft, ODbL 1.0</span><a href="https://github.com/microsoft/GlobalMLBuildingFootprints" target="_blank" rel="noopener noreferrer">Official source ↗</a></div>
+          <div class="source-row"><strong>Pennsylvania development fee schedules</strong><span>Itemized fees per new home: Philadelphia L&I, zoning, water and Development Impact Tax; Berks County tapping fees; Greene Township Act 209 fee</span><a href="https://www.phila.gov/media/20260729134349/PG_012_INF_Summary-of-construction-permit-fees-Eff-1.1.2025-Rev-7.2026.pdf" target="_blank" rel="noopener noreferrer">Official source ↗</a></div>
+          <div class="source-row"><strong>Pennsylvania Housing Action Plan</strong><span>Statewide housing need and shortfall context; excluded from the model</span><a href="https://dced.pa.gov/housing-and-development/pennsylvania-housing-action-plan/" target="_blank" rel="noopener noreferrer">Official source ↗</a></div>
+        </div>
+        <div class="source-callout"><strong>How the datasets are used</strong><p>The map bundles simplified 2024 Census boundaries. The baseline uses Census permit authorizations, including imputed totals. Scenario additions apply the assumptions described in Methodology. The statewide housing shortfall provides context for the story. Parcel and footprint data are reduced to county shares before they enter the model; no parcel or address leaves the build. Building footprints © Microsoft, made available under the Open Database License (ODbL) 1.0.</p></div>
+        <h2 class="docs-title" id="documents">Submission documents</h2>
+        <div class="source-table docs-table">
+          <div class="source-header"><span>DOCUMENT</span><span>CONTENTS</span><span>DOWNLOAD</span></div>
+          <div class="source-row"><strong>Model &amp; Assumptions Overview</strong><span>Purpose, assumptions, data, method, limitations, sensitivity and intended use (22 pages)</span><a href="downloads/missing-units-model-and-assumptions.pdf" download>PDF ↓</a></div>
+          <div class="source-row"><strong>Policy Scenario Comparison</strong><span>Non-technical comparison of the three reforms against the baseline (4 pages)</span><a href="downloads/missing-units-policy-scenario-comparison.pdf" download>PDF ↓</a></div>
+          <div class="source-row"><strong>Slide deck</strong><span>Approach, findings, the dashboard and policy implications (19 slides)</span><a href="downloads/missing-units-slide-deck.pdf" download>PDF ↓</a></div>
+        </div>
+        <div class="source-callout ai-callout"><strong>AI disclosure</strong><p>We used AI assistants throughout this project, mostly GitHub Copilot, ChatGPT (including OpenAI Codex) and Claude. The team made the modeling decisions, checked the results, and is responsible for all submitted code, numbers and text. No AI model or hosted AI service runs inside the tool.</p></div>
+        <button type="button" class="return-button" data-go="dashboard">← Back to dashboard</button>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

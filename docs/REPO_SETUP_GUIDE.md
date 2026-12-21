@@ -1,62 +1,10 @@
-# Repository Setup Guide
+# GitHub setup and verification
 
-Some of the challenge's security requirements are GitHub **repository settings**, not files. The "Use this template" button copies files but cannot flip these switches for you, so turn them on right after you create your repository. All of these features are **free for public repositories**.
+The [official rules](https://housingchallenge.turnout.rocks/rules.html) require a public source repository, automated tests, and security scanning. Complete these checks on the repository and revision intended for submission.
 
-Do this once, at the start.
-
-# 1. Make the repository public
-
-Submissions must be open source. Create the repo from the template as **Public** (or switch it to public under Settings → General → Danger Zone).
-
-# 2. Enable secret scanning and push protection
-
-Stops committed credentials — and blocks you from pushing new ones.
-
-- Go to **Settings → Code security**.
-- Under **Secret scanning**, click **Enable**.
-- Under **Push protection**, click **Enable**.
-
-Reference: https://docs.github.com/code-security/secret-scanning/introduction/about-secret-scanning
-
-If a secret is ever detected, rotate (invalidate) it immediately — removing it from git history is not enough once it has been pushed.
-
-# 3. Enable code scanning (CodeQL)
-
-- Go to **Settings → Code security → Code scanning**.
-- Next to **CodeQL analysis**, choose **Set up → Default**.
-
-Default setup requires no workflow file and covers the common languages. If you need to customize it, use the advanced workflow at `.github/workflows/codeql.yml` instead and delete the default setup.
-
-If your language is not supported by CodeQL (for example, R or Julia), you cannot use it — rely on secret scanning, Dependabot, and dependency review, and note this in `docs/DISCLOSURES.md`.
-
-# 4. Confirm Dependabot alerts
-
-- Go to **Settings → Code security**.
-- Ensure **Dependabot alerts** is enabled.
-
-The `.github/dependabot.yml` in this template already schedules updates for your GitHub Actions. Uncomment the block for your language so it also watches your project dependencies.
-
-# 5. Turn on private vulnerability reporting
-
-- Go to **Settings → Code security**.
-- Enable **Private vulnerability reporting** so issues can be reported to you privately.
-
-# 6. Know how to export your SBOM
-
-You do not need a workflow to produce a software bill of materials. GitHub builds one automatically from your dependency manifests:
-
-- Go to **Insights → Dependency graph → Export SBOM** (SPDX JSON), or
-- Use the REST API: `GET /repos/{owner}/{repo}/dependency-graph/sbom`.
-
-Use this to complete the dependency table in `docs/DISCLOSURES.md`.
-
-# Quick verification
-
-Before you submit, confirm each of these shows as enabled under
-**Settings → Code security**:
-
-- [ ] Secret scanning
-- [ ] Push protection
-- [ ] Code scanning (CodeQL default setup **or** the advanced workflow)
-- [ ] Dependabot alerts
-- [ ] Private vulnerability reporting
+1. Review the repository contents and history with the team before making the submission repository public.
+2. In **Settings → Code security**, confirm secret scanning, push protection, and Dependabot alerts. Resolve actionable findings before submission.
+3. Enable CodeQL for Python and JavaScript. This repository includes an [advanced workflow](../.github/workflows/codeql.yml). If you choose GitHub’s default setup, use it in place of the custom workflow.
+4. Review the [CI workflow](../.github/workflows/ci.yml) and confirm a passing run for the submitted revision. It installs the locked model environment and verifies the model and browser data.
+5. Export GitHub’s SPDX SBOM under **Insights → Dependency graph → Export SBOM**. Compare it with the [local model inventory](dependencies.cdx.json), review the license of each dependency, and record any approved exceptions in [Disclosures](DISCLOSURES.md).
+6. Enable GitHub private vulnerability reporting so reviewers can contact the maintainers securely.

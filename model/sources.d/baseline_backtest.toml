@@ -1,0 +1,38 @@
+# Sources for the baseline back-test (scripts/calibrate_baseline.py).
+# Decennial-census housing-unit counts (2000, 2010, 2020 bases) give an independent
+# check of permits -> net units; annual county HU and population estimates add context.
+
+[baseline_backtest_hu_2000s]
+name = "Intercensal housing unit estimates 2000–2010, counties (incl. Census 2000 base and Census 2010 count)"
+publisher = "U.S. Census Bureau, Population Estimates Program"
+landing = "https://www.census.gov/data/datasets/time-series/demo/popest/intercensal-2000-2010-housing-units.html"
+license = "Public domain (U.S. government work)"
+url = "https://www2.census.gov/programs-surveys/popest/datasets/2000-2010/intercensal/housing/hu-est00int-tot.csv"
+
+[baseline_backtest_hu_2010s]
+name = "Housing unit estimates 2010–2020, Pennsylvania counties (Vintage 2020)"
+publisher = "U.S. Census Bureau, Population Estimates Program"
+landing = "https://www.census.gov/data/datasets/time-series/demo/popest/2010s-total-housing-units.html"
+license = "Public domain (U.S. government work)"
+url = "https://www2.census.gov/programs-surveys/popest/datasets/2010-2020/housing/HU-EST2020_42.csv"
+
+[baseline_backtest_hu_2020s]
+name = "Annual estimates of housing units, Pennsylvania counties 2020–2025 (Vintage 2025, April 2020 census base)"
+publisher = "U.S. Census Bureau, Population Estimates Program"
+landing = "https://www.census.gov/data/tables/time-series/demo/popest/2020s-total-housing-units.html"
+license = "Public domain (U.S. government work)"
+url = "https://www2.census.gov/programs-surveys/popest/tables/2020-2025/housing/totals/CO-EST2025-HU-42.xlsx"
+
+[baseline_backtest_pop_2020s]
+name = "County population totals and components of change 2020–2025 (Vintage 2025)"
+publisher = "U.S. Census Bureau, Population Estimates Program"
+landing = "https://www.census.gov/data/datasets/time-series/demo/popest/2020s-counties-total.html"
+license = "Public domain (U.S. government work)"
+url = "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv"
+
+[baseline_backtest_pop_2010s]
+name = "County population totals and components of change 2010–2020 (Vintage 2020)"
+publisher = "U.S. Census Bureau, Population Estimates Program"
+landing = "https://www.census.gov/data/datasets/time-series/demo/popest/2010s-counties-total.html"
+license = "Public domain (U.S. government work)"
+url = "https://www2.census.gov/programs-surveys/popest/datasets/2010-2020/counties/totals/co-est2020-alldata.csv"

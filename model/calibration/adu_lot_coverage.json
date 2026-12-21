@@ -1,0 +1,128 @@
+{
+  "rule": {
+    "open_sqft": 1200,
+    "house_sqft": [
+      400,
+      4000
+    ],
+    "max_lot_sqft": 217800
+  },
+  "counties": {
+    "42003": {
+      "sf_lots": 375267,
+      "share_room_for_adu": 0.9680121087119304,
+      "median_lot_sqft": 8134,
+      "median_open_sqft": 7036,
+      "coverage_p25": 0.079,
+      "coverage_median": 0.128,
+      "coverage_p75": 0.196,
+      "method": "assessment lot area and living area / stories",
+      "attached_share": 0.14332377474745392
+    },
+    "42017": {
+      "sf_lots": 192123,
+      "share_room_for_adu": 0.8771724364079262,
+      "median_lot_sqft": 11148,
+      "median_open_sqft": 9252,
+      "coverage_p25": 0.098,
+      "coverage_median": 0.164,
+      "coverage_p75": 0.271,
+      "shared_footprints": 0.20224023151835022,
+      "method": "parcel polygons and building footprints",
+      "attached_share": 0.2020925513970714
+    },
+    "42029": {
+      "sf_lots": 138861,
+      "share_room_for_adu": 0.8712525475115404,
+      "median_lot_sqft": 21572,
+      "median_open_sqft": 19463,
+      "coverage_p25": 0.049,
+      "coverage_median": 0.094,
+      "coverage_p75": 0.217,
+      "shared_footprints": 0.1704006164437819,
+      "method": "parcel polygons and building footprints",
+      "attached_share": 0.24322062071094436
+    },
+    "42045": {
+      "sf_lots": 148929,
+      "share_room_for_adu": 0.8117223643481122,
+      "median_lot_sqft": 6553,
+      "median_open_sqft": 5138,
+      "coverage_p25": 0.13,
+      "coverage_median": 0.21,
+      "coverage_p75": 0.385,
+      "shared_footprints": 0.2367839708854555,
+      "method": "parcel polygons and building footprints",
+      "attached_share": 0.42291367921540174
+    },
+    "42091": {
+      "sf_lots": 228795,
+      "share_room_for_adu": 0.8471207849821893,
+      "median_lot_sqft": 11050,
+      "median_open_sqft": 9218,
+      "coverage_p25": 0.097,
+      "coverage_median": 0.158,
+      "coverage_p75": 0.3,
+      "shared_footprints": 0.2064205948556568,
+      "method": "parcel polygons and building footprints",
+      "attached_share": 0.2745416624354578
+    },
+    "42101": {
+      "sf_lots": 432589,
+      "share_room_for_adu": 0.2549463809759379,
+      "median_lot_sqft": 1281,
+      "median_open_sqft": 624,
+      "coverage_p25": 0.351,
+      "coverage_median": 0.494,
+      "coverage_p75": 0.661,
+      "method": "assessment lot area and living area / stories",
+      "attached_share": 0.8680366458306402
+    }
+  },
+  "fit": {
+    "intercept": 1.1129167103955142,
+    "slope": -0.9503951257521126,
+    "max_abs_residual": 0.1007407532928083,
+    "x": "attached share of single family homes (ACS B25024)",
+    "y": "share of single family lots with room for an ADU"
+  },
+  "montgomery_check": {
+    "recorded_one_unit_lots": 255453,
+    "rule_lots": 228795,
+    "rule_finds_recorded": 0.8661710764798222,
+    "rule_lots_recorded": 0.9670928123429271,
+    "share_room_footprints": 0.8465366016944936,
+    "share_room_living_area_proxy": 0.8259412219714207,
+    "lots_compared": 221069
+  },
+  "comparison_places": {
+    "Pennsylvania": {
+      "detached_share_of_homes": 0.5661748344772333,
+      "attached_share_of_sf": 0.24897362505965437,
+      "built_before_1980": 0.6722719829596456,
+      "median_gross_rent": 1209.0,
+      "median_home_value": 254500.0
+    },
+    "Massachusetts": {
+      "detached_share_of_homes": 0.5113390746982418,
+      "attached_share_of_sf": 0.10272772069974458,
+      "built_before_1980": 0.6743726748165098,
+      "median_gross_rent": 1762.0,
+      "median_home_value": 562100.0
+    },
+    "Maine": {
+      "detached_share_of_homes": 0.6997829429320792,
+      "attached_share_of_sf": 0.035240360196490815,
+      "built_before_1980": 0.54407242683634,
+      "median_gross_rent": 1139.0,
+      "median_home_value": 296600.0
+    },
+    "Montgomery County, Maryland": {
+      "detached_share_of_homes": 0.46566682491618105,
+      "attached_share_of_sf": 0.27672710878817747,
+      "built_before_1980": 0.4932588166708074,
+      "median_gross_rent": 2068.0,
+      "median_home_value": 640300.0
+    }
+  }
+}

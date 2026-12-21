@@ -1,0 +1,54 @@
+# Phase 1 statewide sources. Each entry downloads to <repo>/data/raw/<key>/.
+# `url` may contain {year}; it is expanded over `years = [first, last]`.
+# fetch_data.py records sha256, size and access time in <repo>/data/raw/fetch_log.json.
+
+[bps_county]
+name = "Census Building Permits Survey — county annual"
+publisher = "U.S. Census Bureau"
+landing = "https://www.census.gov/construction/bps/"
+license = "Public domain (U.S. government work)"
+url = "https://www2.census.gov/econ/bps/County/co{year}a.txt"
+years = [2000, 2025]
+
+[acs5_2024]
+name = "ACS 5-year 2020–2024, table-based summary file"
+publisher = "U.S. Census Bureau"
+landing = "https://www.census.gov/programs-surveys/acs/data/summary-file.html"
+license = "Public domain (U.S. government work)"
+# National files for every geography; loaders filter to PA counties (GEO_ID 0500000US42...).
+base = "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF"
+tables = [
+    "b01003", # total population
+    "b19013", # median household income
+    "b25001", # housing units
+    "b25002", # occupancy status
+    "b25003", # tenure
+    "b25004", # vacancy status
+    "b25024", # units in structure
+    "b25034", # year structure built
+    "b25064", # median gross rent
+    "b25077", # median value (owner-occupied)
+]
+extra = ["documentation/ACS20245YR_Table_Shells.txt"]
+
+[qcew_construction]
+name = "BLS QCEW annual averages — NAICS 23 Construction, all areas"
+publisher = "U.S. Bureau of Labor Statistics"
+landing = "https://www.bls.gov/cew/"
+license = "Public domain (U.S. government work)"
+url = "https://data.bls.gov/cew/data/api/{year}/a/industry/23.csv"
+years = [2014, 2025]
+
+[fhfa_hpi_county]
+name = "FHFA House Price Index — county annual (developmental)"
+publisher = "Federal Housing Finance Agency"
+landing = "https://www.fhfa.gov/data/hpi/datasets"
+license = "Public domain (U.S. government work)"
+url = "https://www.fhfa.gov/hpi/download/annual/hpi_at_county.xlsx"
+
+[county_boundaries]
+name = "Cartographic boundary file — counties 1:500k, 2024"
+publisher = "U.S. Census Bureau"
+landing = "https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html"
+license = "Public domain (U.S. government work)"
+url = "https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_us_county_500k.zip"

@@ -1,0 +1,45 @@
+# ADU lot coverage: parcels and building footprints for the four Philadelphia suburbs.
+# Parcels come from county ArcGIS layers, paged 2,000 at a time as GeoJSON in WGS84,
+# with only parcel id, land use and municipality fields (no owner names or addresses).
+# Philadelphia and Allegheny use the assessment files in parcels.toml instead.
+
+[adu_parcels_montgomery]
+name = "Montgomery County parcels 202512 (column subset)"
+publisher = "Montgomery County Planning Commission (via PASDA)"
+landing = "https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1960"
+license = "PASDA open data (free reuse, attribution to the county)"
+arcgis = "https://services.pasda.psu.edu/server/rest/services/pasda/MontgomeryCounty/MapServer/14"
+out_fields = "PARCEL,LAND_USE,CLASS,LIV_UNITS,SFLA,STORIES,MUNI_CODE"
+
+[adu_parcels_bucks]
+name = "Bucks County parcels 202605 (column subset)"
+publisher = "Bucks County Planning Commission (via PASDA)"
+landing = "https://www.pasda.psu.edu/download/buckscounty/"
+license = "PASDA open data (free reuse, attribution to the county)"
+arcgis = "https://services.pasda.psu.edu/server/rest/services/pasda/BucksCounty/MapServer/17"
+out_fields = "PARCEL_NUM,LAND_USE_C,MUNICIPALI"
+
+[adu_parcels_chester]
+name = "Chester County parcels 202610 (column subset)"
+publisher = "Chester County GIS (via PASDA)"
+landing = "https://chester-county-s-gis-hub-chesco.hub.arcgis.com/datasets/Chesco::parcels"
+license = "PASDA open data (free reuse, attribution to the county)"
+arcgis = "https://services.pasda.psu.edu/server/rest/services/pasda/ChesterCounty/MapServer/11"
+out_fields = "UPI,LUC,CLASS,MUNI"
+
+[adu_parcels_delaware]
+name = "Delaware County parcels (polygons, no land use)"
+publisher = "Delaware County Board of Assessments GIS"
+landing = "https://gis.delcopa.gov/arcgis/rest/services/AssessmentViewers/Parcels/MapServer"
+license = "Public county map service; no license stated"
+arcgis = "https://gis.delcopa.gov/arcgis/rest/services/AssessmentViewers/Parcels/MapServer/0"
+out_fields = "PIN,PARCELTYPE,MUNICIPALITY"
+
+[adu_footprints_ms]
+name = "Microsoft Global ML Building Footprints, release 2026-02-03, tiles covering southeastern PA"
+publisher = "Microsoft"
+landing = "https://github.com/microsoft/GlobalMLBuildingFootprints"
+license = "ODbL 1.0"
+# Zoom-9 quadkeys intersecting Bucks, Chester, Delaware and Montgomery counties, from
+# https://minedbuildings.z5.web.core.windows.net/global-buildings/dataset-links.csv
+files = { "032010011.csv.gz" = "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=032010011/part-00159-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz", "032010013.csv.gz" = "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=032010013/part-00153-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz", "032010031.csv.gz" = "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=032010031/part-00173-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz", "032010100.csv.gz" = "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=032010100/part-00023-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz", "032010101.csv.gz" = "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=032010101/part-00117-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz", "032010102.csv.gz" = "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=032010102/part-00147-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz", "032010103.csv.gz" = "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=032010103/part-00152-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz", "032010120.csv.gz" = "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=032010120/part-00025-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz", "032010121.csv.gz" = "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=UnitedStates/quadkey=032010121/part-00177-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz" }

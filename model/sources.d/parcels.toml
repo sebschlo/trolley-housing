@@ -1,0 +1,28 @@
+# Parcel and permit records for the Philadelphia calibration and the Allegheny premium check.
+# Column-filtered API exports; owner names and mailing addresses are deliberately not selected.
+
+[parcels_phl_opa]
+name = "Philadelphia OPA property assessments (column subset, current certified year)"
+publisher = "City of Philadelphia, Office of Property Assessment (via OpenDataPhilly / Carto)"
+landing = "https://opendataphilly.org/datasets/philadelphia-properties-and-current-assessments/"
+license = "City of Philadelphia open data terms (free reuse, attribution)"
+# One row per OPA account; zoning is the OPA copy of the base district. Land value =
+# taxable_land + exempt_land, improvement value = taxable_building + exempt_building.
+files = { "opa_properties.csv" = "https://phl.carto.com/api/v2/sql?format=csv&q=SELECT%20parcel_number%2C%20category_code%2C%20building_code_new%2C%20building_code_description%2C%20building_code_description_new%2C%20zoning%2C%20total_area%2C%20total_livable_area%2C%20frontage%2C%20depth%2C%20market_value%2C%20taxable_land%2C%20exempt_land%2C%20taxable_building%2C%20exempt_building%2C%20year_built%2C%20number_stories%2C%20census_tract%2C%20zip_code%2C%20geographic_ward%20FROM%20opa_properties_public" }
+
+[parcels_phl_permits]
+name = "Philadelphia L&I building, zoning and demolition permits 2007– (column subset)"
+publisher = "City of Philadelphia, Department of Licenses & Inspections (via OpenDataPhilly / Carto)"
+landing = "https://opendataphilly.org/datasets/licenses-and-inspections-building-permits/"
+license = "City of Philadelphia open data terms (free reuse, attribution)"
+# Building / zoning / demolition permit types only (trade permits excluded); Hansen
+# system 2007–2020 and Eclipse 2015–. Scope text truncated to 400 chars.
+files = { "permits.csv" = "https://phl.carto.com/api/v2/sql?format=csv&q=SELECT%20permitnumber%2C%20opa_account_num%2C%20permittype%2C%20typeofwork%2C%20permitissuedate%3A%3Adate%20AS%20issue_date%2C%20status%2C%20commercialorresidential%2C%20numberofunits%2C%20systemofrecord%2C%20censustract%2C%20council_district%2C%20left%28approvedscopeofwork%2C%20400%29%20AS%20scope%20FROM%20permits%20WHERE%20permittype%20IN%20%28%27BP_NEWCNST%27%2C%27BP_DEMO%27%2C%27BP_ALTER%27%2C%27BP_ADDITON%27%2C%27ZP_ZON%2FUSE%27%2C%27ZP_USE%27%2C%27ZP_ZONING%27%2C%27ZP_ADMIN%27%2C%27Residential%20Building%27%2C%27Building%27%2C%27Demolition%27%2C%27Zoning%27%2C%27Master%20Plan%27%29" }
+
+[parcels_alle_assess]
+name = "Allegheny County property assessments (column subset)"
+publisher = "Allegheny County Office of Property Assessments (via WPRDC)"
+landing = "https://data.wprdc.org/dataset/property-assessments"
+license = "Creative Commons CCZero"
+# USECODE 010/020/030/040 = single/two/three/four family. No zoning field.
+files = { "assessments.csv" = "https://data.wprdc.org/datastore/dump/9a1c60bd-f9f7-4aba-aeb7-af8c3aaa44e5?fields=PARID,MUNICODE,MUNIDESC,CLASS,USECODE,USEDESC,LOTAREA,FAIRMARKETLAND,FAIRMARKETBUILDING,FAIRMARKETTOTAL,YEARBLT,STORIES,FINISHEDLIVINGAREA,STYLEDESC,TAXYEAR" }

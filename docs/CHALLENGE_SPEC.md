@@ -42,12 +42,13 @@ For each scenario you address, show: how outputs change relative to baseline; wh
 
 1. **Interactive tool** — functional, not a mockup.
 1. **Slide deck** — no more than 30 slides, exported to PDF.
-1. **Demo video** — a 5-minute recording of the tool in use, viewable without an account.
+1. **Demo video** — a recording of the tool in use, up to five minutes, viewable without an account.
 1. **Model & Assumptions Overview** — no more than 25 pages (single-spaced). See docs/MODEL_AND_ASSUMPTIONS.md.
 1. **Source code** — this public repository, runnable per the README.
 1. **Policy scenario comparison** — up to 4 pages (single-spaced). See docs/POLICY_SCENARIO_COMPARISON.md.
 1. **Data provenance** — docs/DATA_PROVENANCE.md.
 1. **Disclosures** — docs/DISCLOSURES.md.
+1. **Software bill of materials** — see [dependency inventory and disclosures](DISCLOSURES.md) and [GitHub export instructions](REPO_SETUP_GUIDE.md).
 
 # Eligibility Gates (Pass/Fail)
 

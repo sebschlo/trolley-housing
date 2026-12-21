@@ -1,15 +1,11 @@
 # Data
 
-Do **not** commit raw or large data to this repository. The root `.gitignore` already ignores everything in `data/` except this README and the `sample/` folder.
+The browser-ready results are checked in under [app/](../app/). Raw source files are downloaded to the ignored `data/raw/` directory. The [versioned map geography](reference/dashboard-geography.json) is a rebuild input derived from the Census county archive.
 
-## How to obtain the data
+To download the public inputs from the repository root:
 
-[Document the exact steps to fetch the datasets your tool needs — download links, API calls, or a script such as `scripts/get_data.sh`. Someone should be able to reproduce your data setup from these instructions alone.]
+```sh
+uv run --locked --project model python model/scripts/fetch_data.py
+```
 
-## Sample data
-
-Keep only small, shareable samples in `data/sample/` so tests and demos can run without the full datasets. Confirm that any sample you commit is permitted by that dataset's license and contains no sensitive or restricted records.
-
-## Provenance
-
-Full source, version, license, and cleaning details for every dataset go in [docs/DATA_PROVENANCE.md](../docs/DATA_PROVENANCE.md).
+The fetcher skips existing files and records the URL, byte size, checksum, and access time in `data/raw/fetch_log.json`. See the [source manifest](../model/sources.toml) and [data provenance](../docs/DATA_PROVENANCE.md) for dataset details and reuse terms.

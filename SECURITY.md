@@ -1,11 +1,7 @@
-# Security Policy
+# Security policy
 
-## Reporting a vulnerability
+Report vulnerabilities privately through the **Report a vulnerability** button on the GitHub Security tab when it is available. Include the affected version and enough information for the maintainers to investigate.
 
-If you discover a security issue in this project, please report it privately rather than opening a public issue. Use GitHub's **Private vulnerability reporting** (the "Report a vulnerability" button under the repository's Security tab), which the team has enabled per the challenge setup guide.
+Keep credentials and private data out of reports and commits. If a credential is exposed, revoke or rotate it before addressing the repository history.
 
-Please include enough detail to reproduce the issue. We will acknowledge the report and respond as the challenge timeline allows.
-
-## Handling of secrets
-
-This repository has secret scanning and push protection enabled. If a credential is ever committed, it must be rotated (invalidated) immediately — removing it from history alone is not sufficient once it has been pushed.
+See [repository security setup](docs/REPO_SETUP_GUIDE.md) for release verification.

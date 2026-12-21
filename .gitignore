@@ -32,9 +32,10 @@ Thumbs.db
 *.log
 
 # --- Data (do not commit raw or large data; document how to fetch it) ---------
-# Keep small sample data in data/sample/ and ignore everything else in data/.
+# Keep small sample data and versioned reference inputs.
 data/*
 !data/sample/
+!data/reference/
 !data/README.md
 *.csv
 *.parquet
@@ -54,3 +55,17 @@ sbom.spdx.json
 # Language-specific — paste rules for your stack here
 # (Python, Node, Go, R, Rust, etc.)
 # ==============================================================================
+# --- Python project artifacts -------------------------------------------------
+**/__pycache__/
+*.py[cod]
+**/.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local notebook state and team working material
+**/__marimo__/
+exploration/context/
+
+# Demo audio recordings (kept local)
+docs/submission/recording/

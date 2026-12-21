@@ -1,0 +1,182 @@
+{
+  "home_sqft": 1800,
+  "note": "Building trade permits are Philadelphia's, used as a stand-in elsewhere. Water tapping fees are not included. Tapping fees are a 2010 survey of one county, inflated with CPI-U.",
+  "cpi": {
+    "2010": 218.056,
+    "2024": 313.689,
+    "source": "https://www.bls.gov/cpi/tables/supplemental-files/historical-cpi-u-202412.pdf"
+  },
+  "berks_tapping_2010": {
+    "systems": 34,
+    "min": 0,
+    "max": 9700,
+    "median": 3094.0
+  },
+  "cases": {
+    "low": {
+      "label": "Philadelphia",
+      "items": [
+        {
+          "item": "Building permit, new 1-2 family dwelling",
+          "usd": 1328,
+          "basis": "flat fee",
+          "source": "https://www.phila.gov/media/20260729134349/PG_012_INF_Summary-of-construction-permit-fees-Eff-1.1.2025-Rev-7.2026.pdf"
+        },
+        {
+          "item": "Zoning permit, new 1-2 family dwelling",
+          "usd": 189,
+          "basis": "flat fee (2024 schedule)",
+          "source": "https://phila.gov/departments/department-of-records/regulations/fee_schedule2024.pdf"
+        },
+        {
+          "item": "Plumbing, new construction",
+          "usd": 359,
+          "basis": "$284 for 7 fixtures + $25 each above 7; 10 fixtures assumed",
+          "source": "https://www.phila.gov/media/20260729134349/PG_012_INF_Summary-of-construction-permit-fees-Eff-1.1.2025-Rev-7.2026.pdf"
+        },
+        {
+          "item": "Plumbing, new underground service lines",
+          "usd": 253,
+          "basis": "flat fee",
+          "source": "https://www.phila.gov/media/20260729134349/PG_012_INF_Summary-of-construction-permit-fees-Eff-1.1.2025-Rev-7.2026.pdf"
+        },
+        {
+          "item": "Electrical",
+          "usd": 375,
+          "basis": "$25 per $1,000 of electrical cost; $15,000 assumed",
+          "source": "https://www.phila.gov/media/20260729134349/PG_012_INF_Summary-of-construction-permit-fees-Eff-1.1.2025-Rev-7.2026.pdf"
+        },
+        {
+          "item": "Mechanical, ductwork",
+          "usd": 189,
+          "basis": "minimum fee",
+          "source": "https://www.phila.gov/media/20260729134349/PG_012_INF_Summary-of-construction-permit-fees-Eff-1.1.2025-Rev-7.2026.pdf"
+        },
+        {
+          "item": "Water connection, 1-inch ferrule",
+          "usd": 265,
+          "basis": "PWD Rates and Charges 6.7(b)",
+          "source": "https://www.phila.gov/media/20250812093312/FY-26-and-FY-27-Final-Charges.pdf"
+        },
+        {
+          "item": "Sewer connection",
+          "usd": 265,
+          "basis": "basic connection fee",
+          "source": "https://business.phila.gov/media/Sewer-Connection-Process.pdf"
+        },
+        {
+          "item": "Development Impact Tax",
+          "usd": 1706,
+          "basis": "1% of 1,800 sq ft x $94.75/sq ft",
+          "source": "https://www.phila.gov/services/payments-assistance-taxes/taxes/business-taxes/business-taxes-by-type/development-impact-tax/"
+        }
+      ],
+      "total": 4929,
+      "total_rounded": 4900
+    },
+    "central": {
+      "label": "Typical township or borough",
+      "items": [
+        {
+          "item": "Building permit, new 1-2 family dwelling",
+          "usd": 1328,
+          "basis": "flat fee",
+          "source": "https://www.phila.gov/media/20260729134349/PG_012_INF_Summary-of-construction-permit-fees-Eff-1.1.2025-Rev-7.2026.pdf"
+        },
+        {
+          "item": "Zoning permit, new 1-2 family dwelling",
+          "usd": 189,
+          "basis": "flat fee (2024 schedule)",
+          "source": "https://phila.gov/departments/department-of-records/regulations/fee_schedule2024.pdf"
+        },
+        {
+          "item": "Plumbing, new construction",
+          "usd": 359,
+          "basis": "$284 for 7 fixtures + $25 each above 7; 10 fixtures assumed",
+          "source": "https://www.phila.gov/media/20260729134349/PG_012_INF_Summary-of-construction-permit-fees-Eff-1.1.2025-Rev-7.2026.pdf"
+        },
+        {
+          "item": "Plumbing, new underground service lines",
+          "usd": 253,
+          "basis": "flat fee",
+          "source": "https://www.phila.gov/media/20260729134349/PG_012_INF_Summary-of-construction-permit-fees-Eff-1.1.2025-Rev-7.2026.pdf"
+        },
+        {
+          "item": "Electrical",
+          "usd": 375,
+          "basis": "$25 per $1,000 of electrical cost; $15,000 assumed",
+          "source": "https://www.phila.gov/media/20260729134349/PG_012_INF_Summary-of-construction-permit-fees-Eff-1.1.2025-Rev-7.2026.pdf"
+        },
+        {
+          "item": "Mechanical, ductwork",
+          "usd": 189,
+          "basis": "minimum fee",
+          "source": "https://www.phila.gov/media/20260729134349/PG_012_INF_Summary-of-construction-permit-fees-Eff-1.1.2025-Rev-7.2026.pdf"
+        },
+        {
+          "item": "Sewer tapping fee (median of Berks County systems, in 2024 dollars)",
+          "usd": 4451,
+          "basis": "2010 median x CPI 1.44",
+          "source": "https://berkspa.gov/getmedia/377c95fd-7cc6-427f-9292-45152ce4dae9/Sewer-Bill-Tapping-Fee-Comparison.pdf"
+        }
+      ],
+      "total": 7144,
+      "total_rounded": 7100
+    },
+    "high": {
+      "label": "Township with a transportation impact fee",
+      "items": [
+        {
+          "item": "Building permit, new 1-2 family dwelling",
+          "usd": 1328,
+          "basis": "flat fee",
+          "source": "https://www.phila.gov/media/20260729134349/PG_012_INF_Summary-of-construction-permit-fees-Eff-1.1.2025-Rev-7.2026.pdf"
+        },
+        {
+          "item": "Zoning permit, new 1-2 family dwelling",
+          "usd": 189,
+          "basis": "flat fee (2024 schedule)",
+          "source": "https://phila.gov/departments/department-of-records/regulations/fee_schedule2024.pdf"
+        },
+        {
+          "item": "Plumbing, new construction",
+          "usd": 359,
+          "basis": "$284 for 7 fixtures + $25 each above 7; 10 fixtures assumed",
+          "source": "https://www.phila.gov/media/20260729134349/PG_012_INF_Summary-of-construction-permit-fees-Eff-1.1.2025-Rev-7.2026.pdf"
+        },
+        {
+          "item": "Plumbing, new underground service lines",
+          "usd": 253,
+          "basis": "flat fee",
+          "source": "https://www.phila.gov/media/20260729134349/PG_012_INF_Summary-of-construction-permit-fees-Eff-1.1.2025-Rev-7.2026.pdf"
+        },
+        {
+          "item": "Electrical",
+          "usd": 375,
+          "basis": "$25 per $1,000 of electrical cost; $15,000 assumed",
+          "source": "https://www.phila.gov/media/20260729134349/PG_012_INF_Summary-of-construction-permit-fees-Eff-1.1.2025-Rev-7.2026.pdf"
+        },
+        {
+          "item": "Mechanical, ductwork",
+          "usd": 189,
+          "basis": "minimum fee",
+          "source": "https://www.phila.gov/media/20260729134349/PG_012_INF_Summary-of-construction-permit-fees-Eff-1.1.2025-Rev-7.2026.pdf"
+        },
+        {
+          "item": "Sewer tapping fee (90th percentile of Berks County systems, in 2024 dollars)",
+          "usd": 8843,
+          "basis": "2010 90th percentile x CPI 1.44",
+          "source": "https://berkspa.gov/getmedia/377c95fd-7cc6-427f-9292-45152ce4dae9/Sewer-Bill-Tapping-Fee-Comparison.pdf"
+        },
+        {
+          "item": "Transportation impact fee (Act 209)",
+          "usd": 2754,
+          "basis": "$2,754 per PM peak-hour trip x 1 trip",
+          "source": "https://ecode360.com/11174657"
+        }
+      ],
+      "total": 14290,
+      "total_rounded": 14300
+    }
+  }
+}

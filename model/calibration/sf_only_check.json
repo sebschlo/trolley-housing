@@ -1,0 +1,584 @@
+{
+  "method": "implied single-family-only share = 1 - k x (homes in 2-4 unit buildings / all homes), with k set so Philadelphia's ACS share reproduces its parcel-measured share of single family lots in single-family-only districts",
+  "philadelphia": {
+    "measured_sf_only_share": 0.8505,
+    "share_2_4": 0.14360859048204525,
+    "k": 1.0410240745221386
+  },
+  "outside_philadelphia": {
+    "sf_homes": 3897681.0,
+    "assumed_eligible_homes": 3897681.0,
+    "implied_eligible_homes": 3600802.5071352967,
+    "implied_share": 0.9238320188684751
+  },
+  "by_county_type": {
+    "Allegheny": {
+      "counties": 1,
+      "share_sf": 0.718914946104903,
+      "share_2_4": 0.08786853584299974,
+      "implied_sf_only_share": 0.9085267387944258
+    },
+    "Other urban": {
+      "counties": 13,
+      "share_sf": 0.7720854954661921,
+      "share_2_4": 0.08673811325503308,
+      "implied_sf_only_share": 0.9105796531963452
+    },
+    "Philadelphia": {
+      "counties": 1,
+      "share_sf": 0.6409691688828899,
+      "share_2_4": 0.14360859048204525,
+      "implied_sf_only_share": 0.8505
+    },
+    "Philly suburbs": {
+      "counties": 4,
+      "share_sf": 0.7645751592896667,
+      "share_2_4": 0.06288619826122077,
+      "implied_sf_only_share": 0.9350094603909954
+    },
+    "Rural": {
+      "counties": 48,
+      "share_sf": 0.7921178784397093,
+      "share_2_4": 0.061808226747753735,
+      "implied_sf_only_share": 0.9362261378793546
+    }
+  },
+  "counties": {
+    "42001": {
+      "type": "Rural",
+      "sf_homes": 36649.0,
+      "homes_2_4": 2467.0,
+      "all_homes": 43672.0,
+      "share_2_4": 0.05648928375160286,
+      "implied_sf_only_share": 0.9411932956620691
+    },
+    "42003": {
+      "type": "Allegheny",
+      "sf_homes": 436257.0,
+      "homes_2_4": 53321.0,
+      "all_homes": 606827.0,
+      "share_2_4": 0.08786853584299974,
+      "implied_sf_only_share": 0.9085267387944258
+    },
+    "42005": {
+      "type": "Rural",
+      "sf_homes": 26191.0,
+      "homes_2_4": 1388.0,
+      "all_homes": 32128.0,
+      "share_2_4": 0.043202191235059764,
+      "implied_sf_only_share": 0.9550254788521935
+    },
+    "42007": {
+      "type": "Other urban",
+      "sf_homes": 65008.0,
+      "homes_2_4": 5429.0,
+      "all_homes": 79328.0,
+      "share_2_4": 0.06843737394110529,
+      "implied_sf_only_share": 0.9287550461302353
+    },
+    "42009": {
+      "type": "Rural",
+      "sf_homes": 17731.0,
+      "homes_2_4": 1223.0,
+      "all_homes": 23567.0,
+      "share_2_4": 0.051894598379089406,
+      "implied_sf_only_share": 0.9459764737497104
+    },
+    "42011": {
+      "type": "Other urban",
+      "sf_homes": 135896.0,
+      "homes_2_4": 13551.0,
+      "all_homes": 171580.0,
+      "share_2_4": 0.07897773633290593,
+      "implied_sf_only_share": 0.9177822751261832
+    },
+    "42013": {
+      "type": "Rural",
+      "sf_homes": 42125.0,
+      "homes_2_4": 5090.0,
+      "all_homes": 55901.0,
+      "share_2_4": 0.09105382730183717,
+      "implied_sf_only_share": 0.9052107737014063
+    },
+    "42015": {
+      "type": "Rural",
+      "sf_homes": 21690.0,
+      "homes_2_4": 2212.0,
+      "all_homes": 29486.0,
+      "share_2_4": 0.07501865292002985,
+      "implied_sf_only_share": 0.9219037762720284
+    },
+    "42017": {
+      "type": "Philly suburbs",
+      "sf_homes": 204535.0,
+      "homes_2_4": 12316.0,
+      "all_homes": 257260.0,
+      "share_2_4": 0.047873746404415767,
+      "implied_sf_only_share": 0.9501622774554355
+    },
+    "42019": {
+      "type": "Rural",
+      "sf_homes": 67901.0,
+      "homes_2_4": 4866.0,
+      "all_homes": 87382.0,
+      "share_2_4": 0.05568652582911812,
+      "implied_sf_only_share": 0.9420289859853891
+    },
+    "42021": {
+      "type": "Rural",
+      "sf_homes": 52148.0,
+      "homes_2_4": 3979.0,
+      "all_homes": 64456.0,
+      "share_2_4": 0.06173203425592652,
+      "implied_sf_only_share": 0.9357354661703552
+    },
+    "42023": {
+      "type": "Rural",
+      "sf_homes": 3142.0,
+      "homes_2_4": 216.0,
+      "all_homes": 3920.0,
+      "share_2_4": 0.05510204081632653,
+      "implied_sf_only_share": 0.9426374489549025
+    },
+    "42025": {
+      "type": "Rural",
+      "sf_homes": 29547.0,
+      "homes_2_4": 1814.0,
+      "all_homes": 34417.0,
+      "share_2_4": 0.05270651131708168,
+      "implied_sf_only_share": 0.9451312528348444
+    },
+    "42027": {
+      "type": "Rural",
+      "sf_homes": 42623.0,
+      "homes_2_4": 4508.0,
+      "all_homes": 66475.0,
+      "share_2_4": 0.06781496803309515,
+      "implied_sf_only_share": 0.9294029856645987
+    },
+    "42029": {
+      "type": "Philly suburbs",
+      "sf_homes": 168452.0,
+      "homes_2_4": 9208.0,
+      "all_homes": 212491.0,
+      "share_2_4": 0.0433336000112946,
+      "implied_sf_only_share": 0.9548886791525295
+    },
+    "42031": {
+      "type": "Rural",
+      "sf_homes": 14394.0,
+      "homes_2_4": 1166.0,
+      "all_homes": 18856.0,
+      "share_2_4": 0.06183708103521426,
+      "implied_sf_only_share": 0.9356261099441656
+    },
+    "42033": {
+      "type": "Rural",
+      "sf_homes": 29368.0,
+      "homes_2_4": 2252.0,
+      "all_homes": 38198.0,
+      "share_2_4": 0.05895596628095712,
+      "implied_sf_only_share": 0.9386254197648082
+    },
+    "42035": {
+      "type": "Rural",
+      "sf_homes": 13850.0,
+      "homes_2_4": 2071.0,
+      "all_homes": 18617.0,
+      "share_2_4": 0.11124241284847183,
+      "implied_sf_only_share": 0.88419397011681
+    },
+    "42037": {
+      "type": "Rural",
+      "sf_homes": 22523.0,
+      "homes_2_4": 2610.0,
+      "all_homes": 29824.0,
+      "share_2_4": 0.08751341201716738,
+      "implied_sf_only_share": 0.9088964312465537
+    },
+    "42039": {
+      "type": "Rural",
+      "sf_homes": 31528.0,
+      "homes_2_4": 3011.0,
+      "all_homes": 42157.0,
+      "share_2_4": 0.07142348838864246,
+      "implied_sf_only_share": 0.9256464291010708
+    },
+    "42041": {
+      "type": "Other urban",
+      "sf_homes": 84742.0,
+      "homes_2_4": 7811.0,
+      "all_homes": 111278.0,
+      "share_2_4": 0.07019356925897302,
+      "implied_sf_only_share": 0.9269268045247719
+    },
+    "42043": {
+      "type": "Other urban",
+      "sf_homes": 92009.0,
+      "homes_2_4": 10319.0,
+      "all_homes": 127828.0,
+      "share_2_4": 0.08072566260913101,
+      "implied_sf_only_share": 0.9159626417921429
+    },
+    "42045": {
+      "type": "Philly suburbs",
+      "sf_homes": 173643.0,
+      "homes_2_4": 19979.0,
+      "all_homes": 229715.0,
+      "share_2_4": 0.0869729882680713,
+      "implied_sf_only_share": 0.9094590253798063
+    },
+    "42047": {
+      "type": "Rural",
+      "sf_homes": 13866.0,
+      "homes_2_4": 1129.0,
+      "all_homes": 16880.0,
+      "share_2_4": 0.06688388625592417,
+      "implied_sf_only_share": 0.9303722642099825
+    },
+    "42049": {
+      "type": "Other urban",
+      "sf_homes": 86842.0,
+      "homes_2_4": 14805.0,
+      "all_homes": 120111.0,
+      "share_2_4": 0.12326098359017909,
+      "implied_sf_only_share": 0.8716823486333453
+    },
+    "42051": {
+      "type": "Rural",
+      "sf_homes": 47976.0,
+      "homes_2_4": 4327.0,
+      "all_homes": 62158.0,
+      "share_2_4": 0.06961292190868432,
+      "implied_sf_only_share": 0.92753127239523
+    },
+    "42053": {
+      "type": "Rural",
+      "sf_homes": 5790.0,
+      "homes_2_4": 40.0,
+      "all_homes": 6937.0,
+      "share_2_4": 0.005766181346403345,
+      "implied_sf_only_share": 0.9939972664003336
+    },
+    "42055": {
+      "type": "Rural",
+      "sf_homes": 53991.0,
+      "homes_2_4": 4758.0,
+      "all_homes": 67157.0,
+      "share_2_4": 0.07084890629420612,
+      "implied_sf_only_share": 0.9262445828941683
+    },
+    "42057": {
+      "type": "Rural",
+      "sf_homes": 5700.0,
+      "homes_2_4": 209.0,
+      "all_homes": 7157.0,
+      "share_2_4": 0.029202179684225234,
+      "implied_sf_only_share": 0.9695998279202003
+    },
+    "42059": {
+      "type": "Rural",
+      "sf_homes": 11903.0,
+      "homes_2_4": 939.0,
+      "all_homes": 16201.0,
+      "share_2_4": 0.057959385223134374,
+      "implied_sf_only_share": 0.9396628846382145
+    },
+    "42061": {
+      "type": "Rural",
+      "sf_homes": 16560.0,
+      "homes_2_4": 1225.0,
+      "all_homes": 20984.0,
+      "share_2_4": 0.05837781166603126,
+      "implied_sf_only_share": 0.9392272926377421
+    },
+    "42063": {
+      "type": "Rural",
+      "sf_homes": 26989.0,
+      "homes_2_4": 2601.0,
+      "all_homes": 37626.0,
+      "share_2_4": 0.06912773082442991,
+      "implied_sf_only_share": 0.9280363679946824
+    },
+    "42065": {
+      "type": "Rural",
+      "sf_homes": 17504.0,
+      "homes_2_4": 1723.0,
+      "all_homes": 22085.0,
+      "share_2_4": 0.07801675345256961,
+      "implied_sf_only_share": 0.9187826814398169
+    },
+    "42067": {
+      "type": "Rural",
+      "sf_homes": 8361.0,
+      "homes_2_4": 438.0,
+      "all_homes": 10506.0,
+      "share_2_4": 0.04169046259280411,
+      "implied_sf_only_share": 0.9565992247629262
+    },
+    "42069": {
+      "type": "Other urban",
+      "sf_homes": 71449.0,
+      "homes_2_4": 17640.0,
+      "all_homes": 100177.0,
+      "share_2_4": 0.17608832366710922,
+      "implied_sf_only_share": 0.8166878158202928
+    },
+    "42071": {
+      "type": "Other urban",
+      "sf_homes": 167373.0,
+      "homes_2_4": 16008.0,
+      "all_homes": 219224.0,
+      "share_2_4": 0.07302120205816881,
+      "implied_sf_only_share": 0.9239831707069007
+    },
+    "42073": {
+      "type": "Rural",
+      "sf_homes": 32281.0,
+      "homes_2_4": 1817.0,
+      "all_homes": 39591.0,
+      "share_2_4": 0.04589426889949736,
+      "implied_sf_only_share": 0.9522229611930306
+    },
+    "42075": {
+      "type": "Other urban",
+      "sf_homes": 47669.0,
+      "homes_2_4": 4194.0,
+      "all_homes": 59921.0,
+      "share_2_4": 0.06999215633917992,
+      "implied_sf_only_share": 0.9271364802231964
+    },
+    "42077": {
+      "type": "Other urban",
+      "sf_homes": 112294.0,
+      "homes_2_4": 13078.0,
+      "all_homes": 151220.0,
+      "share_2_4": 0.08648326940880836,
+      "implied_sf_only_share": 0.9099688345020465
+    },
+    "42079": {
+      "type": "Other urban",
+      "sf_homes": 116755.0,
+      "homes_2_4": 17553.0,
+      "all_homes": 151287.0,
+      "share_2_4": 0.11602450970671638,
+      "implied_sf_only_share": 0.8792156921606807
+    },
+    "42081": {
+      "type": "Rural",
+      "sf_homes": 39760.0,
+      "homes_2_4": 4560.0,
+      "all_homes": 52715.0,
+      "share_2_4": 0.08650289291473015,
+      "implied_sf_only_share": 0.9099484059599554
+    },
+    "42083": {
+      "type": "Rural",
+      "sf_homes": 15591.0,
+      "homes_2_4": 1275.0,
+      "all_homes": 19465.0,
+      "share_2_4": 0.06550218340611354,
+      "implied_sf_only_share": 0.9318106501404713
+    },
+    "42085": {
+      "type": "Rural",
+      "sf_homes": 39573.0,
+      "homes_2_4": 3325.0,
+      "all_homes": 50930.0,
+      "share_2_4": 0.0652856862360102,
+      "implied_sf_only_share": 0.9320360289066147
+    },
+    "42087": {
+      "type": "Rural",
+      "sf_homes": 17182.0,
+      "homes_2_4": 1302.0,
+      "all_homes": 21468.0,
+      "share_2_4": 0.060648406931246505,
+      "implied_sf_only_share": 0.9368635483031571
+    },
+    "42089": {
+      "type": "Rural",
+      "sf_homes": 70461.0,
+      "homes_2_4": 3846.0,
+      "all_homes": 79607.0,
+      "share_2_4": 0.048312334342457325,
+      "implied_sf_only_share": 0.9497056968531392
+    },
+    "42091": {
+      "type": "Philly suburbs",
+      "sf_homes": 256034.0,
+      "homes_2_4": 24516.0,
+      "all_homes": 350351.0,
+      "share_2_4": 0.0699755388167866,
+      "implied_sf_only_share": 0.9271537794640667
+    },
+    "42093": {
+      "type": "Rural",
+      "sf_homes": 6389.0,
+      "homes_2_4": 654.0,
+      "all_homes": 8144.0,
+      "share_2_4": 0.08030451866404716,
+      "implied_sf_only_share": 0.9164010627778145
+    },
+    "42095": {
+      "type": "Other urban",
+      "sf_homes": 101055.0,
+      "homes_2_4": 11092.0,
+      "all_homes": 129448.0,
+      "share_2_4": 0.08568691675421791,
+      "implied_sf_only_share": 0.9107978567872848
+    },
+    "42097": {
+      "type": "Rural",
+      "sf_homes": 35800.0,
+      "homes_2_4": 3111.0,
+      "all_homes": 43395.0,
+      "share_2_4": 0.07169028689941237,
+      "implied_sf_only_share": 0.9253686854283126
+    },
+    "42099": {
+      "type": "Rural",
+      "sf_homes": 16965.0,
+      "homes_2_4": 779.0,
+      "all_homes": 20049.0,
+      "share_2_4": 0.03885480572597137,
+      "implied_sf_only_share": 0.9595512118283832
+    },
+    "42101": {
+      "type": "Philadelphia",
+      "sf_homes": 479618.0,
+      "homes_2_4": 107458.0,
+      "all_homes": 748270.0,
+      "share_2_4": 0.14360859048204525,
+      "implied_sf_only_share": 0.8505
+    },
+    "42103": {
+      "type": "Rural",
+      "sf_homes": 36190.0,
+      "homes_2_4": 888.0,
+      "all_homes": 40177.0,
+      "share_2_4": 0.022102197774846306,
+      "implied_sf_only_share": 0.9769910800165353
+    },
+    "42105": {
+      "type": "Rural",
+      "sf_homes": 10075.0,
+      "homes_2_4": 429.0,
+      "all_homes": 12397.0,
+      "share_2_4": 0.03460514640638864,
+      "implied_sf_only_share": 0.9639752094885862
+    },
+    "42107": {
+      "type": "Rural",
+      "sf_homes": 56235.0,
+      "homes_2_4": 4526.0,
+      "all_homes": 67295.0,
+      "share_2_4": 0.06725611115238873,
+      "implied_sf_only_share": 0.9299847691316264
+    },
+    "42109": {
+      "type": "Rural",
+      "sf_homes": 12909.0,
+      "homes_2_4": 1202.0,
+      "all_homes": 16053.0,
+      "share_2_4": 0.07487697003675325,
+      "implied_sf_only_share": 0.9220512715644671
+    },
+    "42111": {
+      "type": "Rural",
+      "sf_homes": 29970.0,
+      "homes_2_4": 1899.0,
+      "all_homes": 37863.0,
+      "share_2_4": 0.05015450439743285,
+      "implied_sf_only_share": 0.9477879534765459
+    },
+    "42113": {
+      "type": "Rural",
+      "sf_homes": 4922.0,
+      "homes_2_4": 81.0,
+      "all_homes": 5584.0,
+      "share_2_4": 0.014505730659025788,
+      "implied_sf_only_share": 0.9848991851654203
+    },
+    "42115": {
+      "type": "Rural",
+      "sf_homes": 17070.0,
+      "homes_2_4": 1198.0,
+      "all_homes": 21348.0,
+      "share_2_4": 0.05611766910249204,
+      "implied_sf_only_share": 0.9415801554582386
+    },
+    "42117": {
+      "type": "Rural",
+      "sf_homes": 15754.0,
+      "homes_2_4": 1361.0,
+      "all_homes": 21571.0,
+      "share_2_4": 0.06309396875434611,
+      "implied_sf_only_share": 0.9343176595695781
+    },
+    "42119": {
+      "type": "Rural",
+      "sf_homes": 12576.0,
+      "homes_2_4": 1083.0,
+      "all_homes": 16205.0,
+      "share_2_4": 0.06683122493057699,
+      "implied_sf_only_share": 0.9304270859174653
+    },
+    "42121": {
+      "type": "Rural",
+      "sf_homes": 20689.0,
+      "homes_2_4": 1659.0,
+      "all_homes": 26244.0,
+      "share_2_4": 0.06321444901691815,
+      "implied_sf_only_share": 0.9341922367157358
+    },
+    "42123": {
+      "type": "Rural",
+      "sf_homes": 17177.0,
+      "homes_2_4": 1313.0,
+      "all_homes": 21629.0,
+      "share_2_4": 0.060705534236441816,
+      "implied_sf_only_share": 0.9368040774031362
+    },
+    "42125": {
+      "type": "Rural",
+      "sf_homes": 79118.0,
+      "homes_2_4": 5515.0,
+      "all_homes": 97923.0,
+      "share_2_4": 0.05631976144521716,
+      "implied_sf_only_share": 0.9413697724641852
+    },
+    "42127": {
+      "type": "Rural",
+      "sf_homes": 27270.0,
+      "homes_2_4": 1472.0,
+      "all_homes": 32171.0,
+      "share_2_4": 0.04575549407851792,
+      "implied_sf_only_share": 0.9523674291226076
+    },
+    "42129": {
+      "type": "Other urban",
+      "sf_homes": 138743.0,
+      "homes_2_4": 10002.0,
+      "all_homes": 168812.0,
+      "share_2_4": 0.05924934246380589,
+      "implied_sf_only_share": 0.9383200080955713
+    },
+    "42131": {
+      "type": "Rural",
+      "sf_homes": 10386.0,
+      "homes_2_4": 663.0,
+      "all_homes": 12896.0,
+      "share_2_4": 0.05141129032258065,
+      "implied_sf_only_share": 0.9464796090719465
+    },
+    "42133": {
+      "type": "Other urban",
+      "sf_homes": 154532.0,
+      "homes_2_4": 12918.0,
+      "all_homes": 189857.0,
+      "share_2_4": 0.06804068325107844,
+      "implied_sf_only_share": 0.9291680106886921
+    }
+  }
+}

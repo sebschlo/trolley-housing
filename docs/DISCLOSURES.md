@@ -1,44 +1,30 @@
 # Disclosures
 
-AI-assisted development is welcome. This document exists so reviewers can
-confirm that your tool's code, models, services, and dependencies are compatible
-with the challenge's open-source and downstream-use requirements. Disclose
-material use; incidental use of a general coding assistant is lower risk but
-should still be noted if its terms affect your submission.
+## AI-assisted development
 
-# AI-Assisted Code Generation
+We used AI assistants throughout this project, mostly GitHub Copilot, ChatGPT (including OpenAI Codex) and Claude. The team made the modeling decisions, checked the results, and is responsible for all submitted code, numbers and text. No AI model or hosted AI service runs inside the tool.
 
-[List any AI coding tools you used in a material way (e.g., for generating core
-logic). Confirm that the tool's terms permit submitting and openly licensing the
-generated output. You remain responsible for understanding, testing, and
-securing all code you submit.]
+## Runtime and public sources
 
-# Pretrained Models, Weights, and Embeddings
+The web app uses native browser HTML, CSS, and JavaScript. The story and dashboard load the bundled county and map data from the same host. The model downloads the public inputs described in [Data provenance](DATA_PROVENANCE.md). No credentials or hosted AI services are required.
 
-[List any pretrained models, model weights, embeddings, or model libraries your
-tool incorporates or requires. For each, give the name, source, and the license
-or terms that govern it. Flag any noncommercial, field-of-use, or
-acceptable-use restrictions.]
+## Dependencies and license review
 
-| Model / asset | Source | License / terms | Restrictions |
-| ------------- | ------ | --------------- | ------------ |
-| [name] | [URL] | [license] | [none / noncommercial / etc.] |
+The model and test dependencies are pinned in [model/uv.lock](../model/uv.lock). The [CycloneDX inventory](dependencies.cdx.json) is generated from that lockfile:
 
-# External APIs and Hosted Services
+```sh
+uv export --locked --project model --format cyclonedx1.5 --output-file docs/dependencies.cdx.json
+```
 
-[List any API or hosted service your tool needs to function. Note whether there
-is a free tier, whether access could lapse, and any terms limiting commercial,
-government, or downstream use. Reviewers prioritize tools whose data and services
-remain freely available to end users.]
+| Component | Role | Review status |
+| --- | --- | --- |
+| Browser app | Static tool and story | Native web APIs and no package-manager dependencies |
+| Model and tests | Data build and validation | Uses [MIT-licensed PyShp](https://pypi.org/project/pyshp/3.1.11/) to read county attributes. Uses openpyxl for the FHFA workbook and Polars and Python’s math library for county tables and feasibility calculations. The lockfile and inventory exclude NumPy, pandas, PyArrow, and the former GeoPandas chain including `certifi`. |
+| GitHub Actions | CI and security scanning | actions/checkout, actions/setup-python and github/codeql-action, all MIT-licensed. They run in CI only and are not part of the tool. |
+| Published datasets | Public inputs | Retain each publisher’s terms and attribution. |
 
-# Dependency Licenses
+See the [official dependency rules](https://housingchallenge.turnout.rocks/rules.html). GitHub’s SPDX SBOM for this repository, exported December 21, 2026, is in [sbom.spdx.json](sbom.spdx.json). Its 11 Python packages and versions match the [local inventory](dependencies.cdx.json) exactly, and every license is permissive (MIT, BSD-2-Clause, BSD-3-Clause, Apache-2.0, 0BSD, Python-2.0), so no exceptions are needed.
 
-[Confirm that your runtime dependencies are permissively licensed and compatible with closed-source downstream integration. Copyleft (GPL, AGPL, LGPL, MPL, EUPL), source-available-but-not-open-source, noncommercial, or unknown-license dependencies must be flagged here and resolved. Your SBOM (exported from GitHub's dependency graph) is the source of truth; summarize any exceptions.]
+## Data and code attribution
 
-| Dependency | License | Runtime or dev-only | Notes |
-| ---------- | ------- | ------------------- | ----- |
-| [name] | [license] | [runtime / dev] | [ok / flagged] |
-
-# Generated or Copied Code
-
-[Note any code copied or adapted from external sources, and the license it came under. Ensure attribution requirements (e.g., an entry in NOTICE) are met.]
+The app displays a versioned derivative of Census cartographic boundaries. No external application source code was intentionally copied. Project code uses [Apache-2.0](../LICENSE). See [NOTICE](../NOTICE) and [Data provenance](DATA_PROVENANCE.md) for attribution.

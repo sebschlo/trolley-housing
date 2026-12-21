@@ -1,0 +1,17 @@
+# Feasibility / pro forma inputs.
+# Census Survey of Construction: Characteristics of New Housing, by Census region
+# (PA is Northeast). Annual tables, one sheet each, small .xls files.
+
+[feasibility_soc_chars]
+name = "Census Characteristics of New Housing — price, price/sqft, square feet (annual, by region)"
+publisher = "U.S. Census Bureau (Survey of Construction, HUD co-sponsored)"
+landing = "https://www.census.gov/construction/chars/"
+license = "Public domain (U.S. government work)"
+[feasibility_soc_chars.files]
+"soldprice_cust.xls" = "https://www.census.gov/construction/chars/xls/soldprice_cust.xls"
+"soldpricesqft_cust.xls" = "https://www.census.gov/construction/chars/xls/soldpricesqft_cust.xls"
+"contractprice_cust.xls" = "https://www.census.gov/construction/chars/xls/contractprice_cust.xls"
+"contractpricesqft_cust.xls" = "https://www.census.gov/construction/chars/xls/contractpricesqft_cust.xls"
+"squarefeet_cust.xls" = "https://www.census.gov/construction/chars/xls/squarefeet_cust.xls"
+"soldsquarefeet_cust.xls" = "https://www.census.gov/construction/chars/xls/soldsquarefeet_cust.xls"
+"mfu_squarefeet_cust.xls" = "https://www.census.gov/construction/chars/xls/mfu_squarefeet_cust.xls"

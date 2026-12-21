@@ -1,57 +1,60 @@
-<!--
-==============================================================================
-HOW TO USE THIS TEMPLATE (delete this comment block once you've read it)
+# Missing Units
 
-1. Click "Use this template" on GitHub to create your own PUBLIC repository.
-2. Read docs/REPO_SETUP_GUIDE.md and turn on the repository security settings (secret scanning, push protection, code scanning). These are settings, not files, so the template cannot enable them for you.
-3. Replace every [bracketed placeholder] below with your project's details.
-4. Fill in the "Command contract" so anyone can set up, run, and test your tool with the exact commands you list.
-5. Work through SUBMISSION_CHECKLIST.md before you submit.
+**Missing Units** is a Pennsylvania housing policy explorer by **Trolley Housing** (Sebastian Schloesser and Hao Lee). It shows how three alternative reforms could affect housing permits across 67 counties from 2027 to 2031.
 
-This template is language-agnostic. Use Python, JavaScript, Go, R, or anything else. The files here are configuration and documentation only; nothing forces a particular language or framework on you.
-==============================================================================
--->
+**Live dashboard:** [sebschlo.github.io/trolley-housing](https://sebschlo.github.io/trolley-housing/)
 
-# [Project name]
+## Run the dashboard
 
-[One or two sentences: what your tool does and who it is for. Example: "A state-level simulator that estimates how many additional homes a set of pro-housing reforms could unlock in [state], with a county-level breakdown."]
+From the repository root, with Python 3.12 or newer installed:
 
-## What this tool does
+```sh
+python -m http.server 8000 --bind 127.0.0.1 --directory app
+```
 
-[Short description of the tool, the state(s) it covers, and the benchmark policy scenarios it addresses. List which of the five benchmark scenarios you implemented (at least three are required).]
+Open [http://127.0.0.1:8000](http://127.0.0.1:8000/) and select **Dashboard**. The story, map, and charts use the checked-in data bundle and run offline after checkout.
 
-## Command contract
+- Choose an ADU, missing-middle, or development-fee reform and a **Low**, **Central**, or **High** estimate. The sidebar shows the active assumption.
+- Explore the default **3D** map or switch to **2D**. Click a county to see its results, or open **Statistics** to compare counties. Middle-drag orbits the 3D map. The map’s **% of stock** measure divides modeled additions by existing housing units.
+- Open **Methodology** or **Data sources** for the assumptions and provenance. **Export CSV** downloads the county results for the active scenario and range.
 
-Fill in the exact commands a stranger would run. These three commands are what reviewers use to reproduce your tool, so they must work from a clean checkout. Use whatever tooling you like (Make, npm scripts, a justfile, shell scripts, or plain commands) — only the documented commands matter.
+## Rebuild and test
 
-| Step  | Command                     | Notes |
-| ----- | --------------------------- | ----- |
-| Setup | `[e.g., pip install -r requirements.txt]` | Installs dependencies |
-| Run   | `[e.g., python app.py]`     | Starts the tool |
-| Test  | `[e.g., pytest]`            | Runs the automated tests |
+Install Python 3.12 or newer and [uv](https://docs.astral.sh/uv/getting-started/installation/). Run these commands from the repository root:
 
-If there any assumptions on the environment required to run these commands, list them explicitly. Submissions with complicated build processes should provide a Dockerfile as a convenience.
+```sh
+uv sync --locked --project model
+uv run --locked --project model python model/scripts/fetch_data.py
+uv run --locked --project model python model/scripts/build_dashboard.py
+uv run --locked --project model pytest model/tests
+```
 
-If your tool needs environment variables, copy `.env.example` to `.env` and fill in the values before running.
+The fetch command downloads public data to the ignored `data/raw/` directory. The build regenerates the two JSON files in `app/`. The tests use the checked-in bundle and can run before downloading the raw data.
 
-## Data
+## Statewide results
 
-[How to obtain the data your tool uses. Do not commit raw or large data — see data/README.md. Point to the datasets and describe any download or preparation steps. Full provenance goes in docs/DATA_PROVENANCE.md.]
+The baseline projects the 2022–2025 annual permit average across five years: **129,989 permitted units**, or about **106,600 net homes** at 0.82 net homes per permit. Every result is a net change in the housing stock, and each reform is modeled separately against that baseline.
 
-## Documentation
+| Net homes added, 2027–2031 | Low | Central | High |
+| --- | ---: | ---: | ---: |
+| ADU legalization | 2,454 | 9,809 | 24,528 |
+| Missing-middle housing | 7,658 | 17,852 | 30,605 |
+| 50% cut to Pennsylvania development fees | 219 | 531 | 2,352 |
 
-- [Model & Assumptions Overview](docs/MODEL_AND_ASSUMPTIONS.md) — how the tool works and what it assumes
-- [Policy Scenario Comparison](docs/POLICY_SCENARIO_COMPARISON.md) — scenario ranking and drivers
-- [Data Provenance](docs/DATA_PROVENANCE.md) — sources, licenses, and cleaning steps
-- [Disclosures](docs/DISCLOSURES.md) — AI tools, pretrained models, and external services
-- [Presentation Guide](docs/PRESENTATION_GUIDE.md) — slide deck and demo video guidance
+The fee row halves an itemized Pennsylvania fee ($4,900 to $14,300 per home). At the competition's $50,000 benchmark the same cut gives 2,238, 3,732 and 8,209.
 
-## License
+These are sensitivity scenarios, not forecasts. They illustrate how the assumptions affect results. See [Model and assumptions](docs/MODEL_AND_ASSUMPTIONS.md) and the [policy scenario comparison](docs/POLICY_SCENARIO_COMPARISON.md) for interpretation and limits.
 
-This project is licensed under the **Apache License 2.0** (see [LICENSE](LICENSE)), the challenge's recommended default because its express patent grant is the safest choice for tools that may later be adopted or integrated downstream.
+## AI disclosure
 
-The challenge also permits **MIT**, **BSD 3-Clause**, and **BSD 2-Clause**. If you choose one of these instead, replace the LICENSE file with the full text of your chosen license and update this section. Copyleft licenses (GPL, AGPL, LGPL, MPL, EUPL) and public-domain dedications (CC0, the Unlicense) are **not** permitted for submission code. Your dependencies must also be permissively licensed — see docs/DISCLOSURES.md.
+We used AI assistants throughout this project, mostly GitHub Copilot, ChatGPT (including OpenAI Codex) and Claude. The team made the modeling decisions, checked the results, and is responsible for all submitted code, numbers and text. No AI model or hosted AI service runs inside the tool. See [Disclosures](docs/DISCLOSURES.md).
 
-## Team
+## Repository guide
 
-[List team members. All contributors must agree to the license and the challenge's [Official Rules](https://housingchallenge.turnout.rocks/rules.html).]
+| Location | Contents |
+| --- | --- |
+| [app/](app/) | Static story, dashboard, methodology, data sources, and browser-ready data |
+| [model/](model/) | Data acquisition, model, bundle builder, and automated tests |
+| [docs/](docs/) | [Data provenance](docs/DATA_PROVENANCE.md), [disclosures](docs/DISCLOSURES.md), and submission materials |
+
+Project code is [Apache-2.0](LICENSE). Public data retain their [source terms](docs/DATA_PROVENANCE.md). See [NOTICE](NOTICE) for attribution.

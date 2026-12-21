@@ -1,17 +1,15 @@
-[Project name]
-Copyright [yyyy] [team or author name]
+# Missing Units
+Copyright 2026 Trolley Housing (Sebastian Schloesser and Hao Lee)
 
 This product includes software developed for the Housing Data and Technology
 Innovation Challenge.
 
-This NOTICE file is required by the Apache License, Version 2.0. If you keep
-the default Apache-2.0 license, list here any third-party attributions that
-their licenses require you to reproduce (for example, code you adapted from
-another Apache-2.0 project). If you do not have any such attributions yet,
-you may leave the section below empty.
+This NOTICE file is required by the Apache License, Version 2.0. The project
+contains no intentionally copied third-party application code. U.S. Census
+Bureau county boundary data are transformed for display; source attribution
+and provenance are documented in docs/DATA_PROVENANCE.md.
 
---------------------------------------------------------------------------------
-Third-party attributions
---------------------------------------------------------------------------------
-
-[none]
+The ADU lot-room calibration (model/calibration/adu_lot_coverage.json and the
+county shares in app/dashboard-data.json) contains information from Microsoft
+Global ML Building Footprints, (c) Microsoft, which is made available under the
+Open Database License (ODbL) 1.0: https://opendatacommons.org/licenses/odbl/1-0/
